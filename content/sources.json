@@ -10,5 +10,53 @@
     "bytes": 20519975,
     "sha256": "b8651c8be1657273f3319fa9765cf79c94c21b17f7eb4efb89234d584785cf9f",
     "pages": 52
+  },
+  {
+    "path": "/issues/2026-07-01/original.pdf",
+    "bytes": 21008788,
+    "sha256": "379356ff356034c26b7353dd89ff349f44e48d3fdcc4ec2735b4e06536f97f2d",
+    "pages": 52
+  },
+  {
+    "path": "/issues/2026-07-16/original.pdf",
+    "bytes": 21476134,
+    "sha256": "074f1a27d291b0021cef412227d72494188618ba8b67bd6c8e4696f8768a8603",
+    "pages": 52
+  },
+  {
+    "path": "/issues/2026-08-01/original.pdf",
+    "bytes": 24634877,
+    "sha256": "acc22eedda79ff89f4a86a053f345532fee99c5b7d83f2a82f0bc82799789080",
+    "pages": 52
+  },
+  {
+    "path": "/issues/2026-08-16/original.pdf",
+    "bytes": 21142677,
+    "sha256": "5200e5990a0583868cd1fe049b4538d7e92e473bc3cce04927f12c080e88c383",
+    "pages": 52
+  },
+  {
+    "path": "/issues/2026-09-01/original.pdf",
+    "bytes": 21996155,
+    "sha256": "09775eaceffb956eef9c1014c764cfa12c1c0f297f236543715d518563af14b6",
+    "pages": 52
+  },
+  {
+    "path": "/issues/2026-09-16/original.pdf",
+    "bytes": 19543577,
+    "sha256": "9e0ddc11cca91440484e8c232b4c78b8ae80a0cf3a3dba77d700aa17218fbc7b",
+    "pages": 52
+  },
+  {
+    "path": "/issues/2026-10-01/original.pdf",
+    "bytes": 20456859,
+    "sha256": "6e29ec1e4e70b1868e58fee8c8c28fa7efb5c22eef9ff96e51b721002d8ecf0a",
+    "pages": 52
+  },
+  {
+    "path": "/issues/2026-10-16/original.pdf",
+    "bytes": 21007012,
+    "sha256": "e16fedfd50480571619664fd5a39e3ab050bd30d57ce0f79531d4c0aa81f353f",
+    "pages": 52
   }
 ]

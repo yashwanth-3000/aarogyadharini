@@ -144,6 +144,10 @@ export async function addLanguages(site, issues, copy) {
   for (const value of Object.values(copy)) dictionary[value.te]=value.en;
   dictionary['యూట్యూబ్']='YouTube';
   dictionary['ప్రశ్నలు']='Reader questions';
+  for (const channel of site.youtube || []) {
+    const feature=channel.featuredVideo;
+    if (feature) dictionary[feature.title]=feature.titleEnglish;
+  }
   for (const issue of issues) {
     for (const key of ['title', 'description', 'tag']) {
       if (!issue[`${key}English`]) throw new Error(`Missing ${key}English: ${issue.slug}`);

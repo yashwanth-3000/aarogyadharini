@@ -13,14 +13,34 @@
       "presenter": "Dr. P. Sreedhar",
       "url": "https://www.youtube.com/@aarogyadarshini",
       "videosUrl": "https://www.youtube.com/@aarogyadarshini/videos",
-      "entity": "publisher"
+      "entity": "publisher",
+      "avatar": "/assets/youtube-publication-avatar.webp",
+      "handle": "@aarogyadarshini",
+      "featuredVideo": {
+        "url": "https://www.youtube.com/watch?v=_wwZXsRMQeQ",
+        "title": "ముక్కులో పాలిప్స్ గురించి",
+        "titleEnglish": "Understanding nasal polyps",
+        "sourceTitle": "NASAL POLYPS? ముక్కులో పాలిప్స్ తగ్గేది ఎలా? | Causes, Symptoms & Treatment in Telugu",
+        "thumbnail": "/assets/youtube-publication-preview.webp",
+        "duration": "3:38"
+      }
     },
     {
       "name": "Dr. Pavushetty Sreedhar",
       "presenter": "Dr. P. Sreedhar",
       "url": "https://www.youtube.com/@DrPavushettySreedhar",
       "videosUrl": "https://www.youtube.com/@DrPavushettySreedhar/videos",
-      "entity": "editor"
+      "entity": "editor",
+      "avatar": "/assets/youtube-editor-avatar.webp",
+      "handle": "@DrPavushettySreedhar",
+      "featuredVideo": {
+        "url": "https://www.youtube.com/watch?v=AM9WsHHGOfU",
+        "title": "తల దురద, చుండ్రు గురించి",
+        "titleEnglish": "Scalp itching and dandruff",
+        "sourceTitle": "Scalp Itching? తల దురద, చుండ్రు వదిలించుకోవడానికి హోమియో ",
+        "thumbnail": "/assets/youtube-editor-preview.webp",
+        "duration": "4:21"
+      }
     }
   ]
 }

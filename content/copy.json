@@ -164,12 +164,16 @@
     "en": "Aarogyadarshini on YouTube"
   },
   "videoBody": {
-    "te": "తెలుగులో ఆరోగ్య చర్చలు, వివరణలు, ఇంటర్వ్యూలను యూట్యూబ్‌లో చూడండి. ఛానల్‌లో అందుబాటులో ఉన్న వీడియోలను మీకు నచ్చినప్పుడు చూడవచ్చు.",
-    "en": "Continue with Telugu health conversations, explanations and interviews on YouTube. Visit the channel to explore its available videos at your own pace."
+    "te": "డా. పి. శ్రీధర్‌తో తెలుగులో ఆరోగ్య సంభాషణలు. ఇక్కడ ఒక వీడియో చూడండి, లేదా రెండు ఛానళ్లలోని మరిన్ని వీడియోలను తెలుసుకోండి.",
+    "en": "Health conversations in Telugu with Dr. P. Sreedhar. Start with a video, or explore more from either channel."
   },
   "visitChannel": {
-    "te": "యూట్యూబ్ ఛానల్ చూడండి",
-    "en": "Visit the YouTube channel"
+    "te": "ఛానల్ చూడండి",
+    "en": "Visit channel"
+  },
+  "watchOnYoutube": {
+    "te": "యూట్యూబ్‌లో చూడండి",
+    "en": "Watch on YouTube"
   },
   "watchVideos": {
     "te": "వీడియోలు చూడండి",

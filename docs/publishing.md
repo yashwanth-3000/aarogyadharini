@@ -25,4 +25,6 @@ The publisher supplied these exact channels:
 
 Channel URLs and entity attribution live in `content/site.json`. There is no embedded video player or YouTube API dependency. Add individual videos only after checking their titles, source channel and URLs; do not invent statistics or descriptions.
 
+The YouTube section includes one curated video per channel. Each `featuredVideo` entry needs a verified watch URL, short Telugu `title` and `titleEnglish`, `sourceTitle`, local `thumbnail`, and `duration`. Keep the corresponding local channel `avatar`. Update asset receipts in `content/youtube-sources.json` when changing artwork; see `docs/design-sources.md` for the selected sources. These entries do not refresh automatically.
+
 Use the final `SITE_URL` on production builds. Preview builds intentionally disallow indexing. See `docs/seo.md` before deployment.

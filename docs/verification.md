@@ -1,6 +1,16 @@
 # Verification — 29 November 2026
 
-## Current follow-up: compact issue catalogue
+## Current follow-up: 21st.dev YouTube section and supplied archive
+
+Rebuilt the YouTube section using the composition of the Video Thumbnail Player retrieved through 21st.dev MCP, adapted to native HTML/CSS. Both channels now have their actual avatars, a verified video thumbnail with play affordance and duration, a short bilingual topic title, and distinct Browse videos / Visit channel actions. Video links open the verified original on YouTube. There is no iframe, autoplay, React runtime or background YouTube request. Four lazily loaded local WebP assets total 157,058 bytes; source receipts and design attribution are in `content/youtube-sources.json` and `docs/design-sources.md`.
+
+Imported eight newly supplied volume-12 PDFs (issues 16–23, July–October). The supplied issue 24 matches the existing November original by SHA-256 and is not duplicated. All eight covers were rendered and visually checked for edition dates. Representative final-page WebPs from July, August, September and October were visually inspected. Original PDFs remain unchanged; large print TIFFs are not served. The archive now has ten real issues and 520 reader images. The existing hero layout, typography, palette and animation CSS are retained; its five preview images now show five distinct issue covers instead of article pages.
+
+Build/integrity checks pass: 574 internal links/assets, ten original PDF hashes, 588 output files, all assets below 25 MiB, and about 63.1 KB combined homepage HTML/CSS/JavaScript (images/PDFs excluded). This is a source-size budget, not a load-time measurement. English and Telugu output checks cover unique IDs, localized text, video destinations and local images. The six-month archive tests remain passing.
+
+Browser visual verification remains blocked by the existing preview security policy. No newly rendered website screenshots, executed hover/touch checks or measured phone overflow are claimed. The local static preview is rebuilt for user review; no production deployment is performed.
+
+## Earlier follow-up: compact issue catalogue
 
 Replaced the two narrow cover cards with full-width magazine rows. Each entry groups its cover, publication date, title, page count and file size, with a filled View PDF button and a separate outlined Download PDF button. The latest badge sits beside the date rather than over the cover. On phones, the cover and details share the first row and both actions occupy a separate full-width row with at least 46px touch targets. The heading now groups the issue count and labelled native sort control; sorting is omitted when fewer than two issues are available. Existing colors, typography, hero markup, hero CSS and animations are unchanged. Background grid lines remain absent.
 
