@@ -1,6 +1,13 @@
 # Verification — 29 November 2026
 
-## Current follow-up: 21st.dev YouTube section and supplied archive
+## Current follow-up: library heading and sort controls
+
+Simplified the library introduction, grouped the count into a compact badge, and replaced the native dropdown with visible Newest first / Oldest first radio options. Phones receive two equal-width touch targets. The controls use the existing sort handler, native radio keyboard behavior, checked styling and explicit keyboard focus. Sorting is still omitted for zero/one issue. Catalogue cards and other sections are unchanged. 21st.dev's metadata-only segmented-control search informed this choice; no component-code retrieval or AI generation was used.
+
+Build/integrity checks pass at about 63.4 KB raw combined homepage HTML/CSS/JavaScript. A JavaScript smoke check confirmed both chronological orders across all ten cards; both locale outputs include two labelled native radios with newest selected. This is not a browser interaction test. The existing browser policy still prevents screenshots and measured mobile layout verification.
+
+
+## Earlier follow-up: 21st.dev YouTube section and supplied archive
 
 Rebuilt the YouTube section using the composition of the Video Thumbnail Player retrieved through 21st.dev MCP, adapted to native HTML/CSS. Both channels now have their actual avatars, a verified video thumbnail with play affordance and duration, a short bilingual topic title, and distinct Browse videos / Visit channel actions. Video links open the verified original on YouTube. There is no iframe, autoplay, React runtime or background YouTube request. Four lazily loaded local WebP assets total 157,058 bytes; source receipts and design attribution are in `content/youtube-sources.json` and `docs/design-sources.md`.
 

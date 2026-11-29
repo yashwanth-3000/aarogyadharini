@@ -5,14 +5,18 @@
 
 /* The catalogue is a reading list: cover, publication details, then PDF actions. */
 .library{padding-top:30px;padding-bottom:72px;scroll-margin-top:24px}
-.library-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px}
-.section-heading h2{font-size:30px;line-height:1.4;letter-spacing:-.7px}
+.library-heading{margin-bottom:23px}
+.section-heading h2{font-size:32px;line-height:1.35;letter-spacing:-.8px}
 .section-heading p{font-size:14px;color:var(--muted);margin-top:9px}
-.library-toolbar{display:flex;align-items:center;gap:22px;flex-shrink:0}
-.library-toolbar>p{font-size:12px;color:var(--muted);white-space:nowrap}
-.library-toolbar strong{font-weight:650;color:var(--ink)}
-.sort-label{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted)}
-.sort-label select{min-height:44px;max-width:180px;padding:9px 28px 9px 12px;border:1px solid #d5c8be;border-radius:5px;background-color:var(--paper);font-size:12px;color:var(--ink);cursor:pointer}
+.library-toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:19px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.library-count{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted)}
+.library-count strong{display:grid;place-items:center;min-width:34px;height:34px;padding-inline:7px;border-radius:50%;background:var(--soft);font-size:14px;font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
+.sort-options{display:flex;gap:3px;min-width:0;margin:0;padding:3px;border:1px solid #d5c8be;border-radius:7px}
+.sort-options label{position:relative;cursor:pointer}
+.sort-options label>span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;border-radius:4px;font-size:12px;line-height:1.5;color:var(--muted)}
+.sort-options input:checked+span{background:var(--ink);color:var(--paper)}
+.sort-options input:focus-visible+span{outline:3px solid #a8411c;outline-offset:2px}
+.sort-options label:hover input:not(:checked)+span{background:var(--soft);color:var(--ink)}
 .book-grid{display:grid;gap:18px}
 .issue-card{display:grid;grid-template-columns:140px minmax(0,1fr) 176px;align-items:center;gap:32px;min-width:0;padding:24px;background:#fffcf9;border:1px solid var(--line);border-radius:7px}
 .cover-link{display:block;width:100%;box-shadow:3px 5px 10px #3c291a1a}
@@ -34,14 +38,10 @@
 .pdf-download svg{width:18px;height:18px}
 .empty-state{padding:40px 15px;text-align:center;color:var(--muted)}
 @media(max-width:1000px){
-  .library-heading{align-items:flex-start}
-  .library-toolbar{flex-direction:column;align-items:flex-end;gap:8px}
   .issue-card{grid-template-columns:122px minmax(0,1fr) 164px;gap:24px}
   .issue-card h3{font-size:23px}
 }
 @media(max-width:760px){
-  .library-heading{flex-direction:column;gap:21px}
-  .library-toolbar{width:100%;flex-direction:row;align-items:center;justify-content:space-between;gap:14px}
   .issue-card{grid-template-columns:116px minmax(0,1fr);gap:18px 24px;padding:21px}
   .cover-link{grid-row:1 / 3;align-self:start}
   .issue-topline{margin-bottom:10px}
@@ -53,12 +53,12 @@
 }
 @media(max-width:560px){
   .library{padding-top:24px;padding-bottom:42px}
-  .library-heading{margin-bottom:20px;gap:19px}
-  .section-heading h2{font-size:27px}
-  .section-heading p{font-size:13px;max-width:32ch;margin-top:7px}
-  .library-toolbar>p{font-size:12px}
-  .sort-label{gap:7px;font-size:11px}
-  .sort-label select{font-size:12px;max-width:160px;padding-left:9px;padding-right:20px}
+  .library-heading{margin-bottom:19px}
+  .section-heading h2{font-size:28px}
+  .section-heading p{font-size:13px;max-width:35ch;margin-top:8px}
+  .library-toolbar{align-items:stretch;flex-direction:column;gap:15px;padding-bottom:18px;margin-bottom:20px}
+  .sort-options label{flex:1}
+  .sort-options label>span{padding-inline:9px}
   .book-grid{gap:16px}
   .issue-card{grid-template-columns:96px minmax(0,1fr);gap:19px 18px;padding:18px}
   .cover-link{grid-row:auto}
@@ -76,7 +76,6 @@
   .issue-card{grid-template-columns:82px minmax(0,1fr);gap:17px 14px;padding:15px}
   .issue-card h3{font-size:18px}
   .issue-topline time{font-size:11px}
-  .sort-label>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
   .card-bottom .button{font-size:11px;padding-inline:6px;gap:6px}
   html[lang=te] .card-bottom .button{font-size:12px}
 }

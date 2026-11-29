@@ -33,19 +33,19 @@
   },
   "singleIssue": {
     "te": "అందుబాటులో ఉన్న సంచిక",
-    "en": "available issue"
+    "en": "issue"
   },
   "heroLabel": {
     "te": "ఆరోగ్యదర్శిని సంచికల PDFలు",
     "en": "Aarogyadarshini magazine PDFs"
   },
   "libraryDescription": {
-    "te": "ఇక్కడ గత ఆరు నెలల సంచికలు అందుబాటులో ఉంటాయి.",
-    "en": "Original editions from the past six months."
+    "te": "గత ఆరు నెలల అసలు PDFలు — పూర్తిగా ఉచితం.",
+    "en": "Free original PDFs from the past six months."
   },
   "issueCount": {
     "te": "అందుబాటులో ఉన్న సంచికలు",
-    "en": "available issues"
+    "en": "issues"
   },
   "noIssues": {
     "te": "ప్రస్తుతం కొత్త సంచికలు అందుబాటులో లేవు.",
