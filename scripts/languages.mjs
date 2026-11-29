@@ -1,7 +1,28 @@
-// Add languages to the approved original templates without replacing their layout.
+// Build both interface languages from the same publication templates.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 
 const phrases = {
+  'తెలుగు ఆరోగ్య పక్షపత్రిక': 'Your Telugu health fortnightly',
+  'మీ ఆరోగ్య గ్రంథాలయం.': 'Your health library.',
+  'ఎప్పుడూ మీకోసం.': 'Always open.',
+  'ఆరోగ్యం, జీవనశైలి, సమాజం గురించి చదవండి.': 'Good reading on health, wellbeing and everyday life.',
+  'ప్రతి 15 రోజులకు కొత్త సంచిక. అందరికీ ఉచితం.': 'A new issue every 15 days. Free for everyone.',
+  'సంచిక లేదా విషయం వెతకండి': 'Find an issue or topic',
+  'వెతకండి': 'Search',
+  'నమోదు అవసరం లేదు. చదవండి, డౌన్‌లోడ్ చేసుకోండి.': 'No sign-up. Just read, or download a copy.',
+  'చదవడానికి కొత్తవి': 'Fresh from the press',
+  'మంచి పఠనం.': 'Good reading.',
+  'ప్రతి పక్షం.': 'Every fortnight.',
+  'మరో కొత్త సంచికతో మళ్లీ కలుద్దాం. అప్పటివరకు మీకు నచ్చిన సంచికను చదవండి.': 'A new issue is on its way. Until then, settle into one from the collection.',
+  'చదువుతూ ఉండండి.': 'Keep reading.',
+  'తెలుసుకుంటూ ఉండండి.': 'Keep learning.',
+  'సంపాదకుల సందేశం': 'A note from the editor',
+  'సంవత్సరాల పత్రికా ప్రయాణం': 'years of Aarogyadarshini',
+  'మీకు ఆసక్తి ఉన్న అంశంతో మొదలుపెట్టండి.': 'Start with something you’re curious about.',
+  'పూర్తి సంచిక చదవండి': 'Read the full issue',
+  'మా పేజీల వెనుక': 'Behind the pages,',
+  'ఎన్నో జ్ఞాపకాలు.': 'a world of memories.',
+
   'ఆరోగ్యం కోసం. అందరి కోసం.': 'For your health. For everyone.',
   'ఆరోగ్యం కోసం.': 'For your health.',
   'అందరి కోసం.': 'For everyone.',
@@ -53,7 +74,6 @@ const phrases = {
   'ప్రతి సంచికను ఇప్పుడు ఆన్‌లైన్‌లో ఉచితంగా చదవవచ్చు. మీకు నచ్చిన సంచికను డౌన్‌లోడ్ చేసుకుని, మీకు వీలైనప్పుడు చదవండి.': 'Every digital issue is now free to read online. Download a copy and return to it whenever you like.',
   'సంచికలను చూడండి': 'Explore the issues',
   'ఒక పత్రిక.': 'One magazine.',
-  'ఎన్నో జ్ఞాపకాలు.': 'So many memories.',
   'వార్షికోత్సవ సంచికల ఆవిష్కరణలు, పాఠకులు, మిత్రులతో ఆరోగ్యదర్శిని ప్రయాణం — 2015 నుంచి 2026 వరకు.': 'Anniversary launches, readers and friends: a look back at Aarogyadarshini from 2015 to 2026.',
   'పూర్తి చిత్రాన్ని చూడండి': 'View the full photograph',
   '2015–2026 ఆరోగ్యదర్శిని వార్షికోత్సవాల చిత్రం తెరవండి': 'Open the 2015–2026 anniversary photographs',

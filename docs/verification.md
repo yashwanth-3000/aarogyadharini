@@ -1,5 +1,15 @@
 # Verification — 29 November 2026
 
+## Current revision: supplied bookstore reference
+
+The catalogue now follows the supplied screenshot: a compact header, cream background with subtle column guides, orange controls, left-aligned split hero with search, straight magazine covers, and a charcoal editor section. The layout uses the two real supplied issues and existing editor/history assets. English remains the default; `/te/` renders Telugu. Search submission moves to the results heading; saved issues, sorting, article links and the original one-image-at-a-time reader are retained.
+
+Build and integrity checks pass for 174 internal links/assets, both source PDF hashes, the static asset size limit, and a 52.9 KB raw HTML/CSS/JavaScript budget. Generated English and Telugu homepages, both readers and 404 pages were parsed to verify unique IDs and English visible-text coverage; both homepage URLs return HTTP 200. There is one search input per homepage, one priority image, and no PDF preload. Mobile styles cover 320px and up, with a stacked hero, two-column covers and touch controls; this is a source-level implementation check, not a measured visual result.
+
+**Visual verification limit:** local browser access remains blocked by the browser security policy, so this revision has no new browser screenshots, interaction execution, measured overflow results or cross-browser validation. The browser observations below apply only to the earlier original design.
+
+## Earlier language-only revision
+
 Language-only follow-up: the rejected redesign was reverted. The original templates now generate English at `/` and Telugu at `/te/`, with localized reader pages and a header language switch. Build and source checks pass for 166 internal links/assets and both original PDF hashes. English visible text was checked for untranslated Telugu outside the language selector. The original hero, covers, sections and reader layout are retained; only language controls and text-fitting rules were added. This follow-up was not visually browser-tested because browser access to the local preview was blocked by the browser security policy. Browser checks below describe the earlier original version, not a new visual validation of the language addition.
 
 Local browser and source checks. The site has not been deployed, and no production latency or Lighthouse score is claimed.

@@ -48,6 +48,14 @@
     filterIssues();
   }));
   $('#issue-search')?.addEventListener('input',filterIssues);
+  $('#library-search')?.addEventListener('submit',event=>{
+    event.preventDefault();
+    filterIssues();
+    $('#library').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    const heading=$('#library h2');
+    heading.setAttribute('tabindex','-1');
+    heading.focus({preventScroll:true});
+  });
   $('#reset-filters')?.addEventListener('click',()=>{$('#issue-search').value='';$('[data-filter="all"]').click();$('#issue-search').focus();});
   $('#issue-sort')?.addEventListener('change',event=>{
     const direction=event.target.value==='oldest'?1:-1;
