@@ -23,6 +23,18 @@
     "te": "PDF డౌన్‌లోడ్",
     "en": "Download PDF"
   },
+  "opensNewTab": {
+    "te": "కొత్త ట్యాబ్‌లో తెరుచుకుంటుంది",
+    "en": "opens in a new tab"
+  },
+  "sortBy": {
+    "te": "క్రమం",
+    "en": "Sort by"
+  },
+  "singleIssue": {
+    "te": "అందుబాటులో ఉన్న సంచిక",
+    "en": "available issue"
+  },
   "heroLabel": {
     "te": "ఆరోగ్యదర్శిని సంచికల PDFలు",
     "en": "Aarogyadarshini magazine PDFs"

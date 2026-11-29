@@ -1,6 +1,14 @@
 # Verification — 29 November 2026
 
-## Current follow-up: restore the earlier hero only
+## Current follow-up: compact issue catalogue
+
+Replaced the two narrow cover cards with full-width magazine rows. Each entry groups its cover, publication date, title, page count and file size, with a filled View PDF button and a separate outlined Download PDF button. The latest badge sits beside the date rather than over the cover. On phones, the cover and details share the first row and both actions occupy a separate full-width row with at least 46px touch targets. The heading now groups the issue count and labelled native sort control; sorting is omitted when fewer than two issues are available. Existing colors, typography, hero markup, hero CSS and animations are unchanged. Background grid lines remain absent.
+
+Build and integrity checks pass: 182 internal links/assets, both original PDF hashes, 128 output files and about 44.8 KB combined homepage HTML/CSS/JavaScript. Both language outputs were parsed for unique IDs, correctly linked issue headings, localized text, dated entries and separate PDF actions. Source comparison confirms the hero template and hero CSS are unchanged. No runtime dependency, database, storage or extra image was added.
+
+Browser visual verification remains blocked by the existing preview security policy. Responsive styles were reviewed in source; no new screenshots, measured mobile overflow, or executed browser interactions are claimed.
+
+## Earlier follow-up: restore the earlier hero only
 
 Restored the cream/orange centered headline and five-card fan from the earlier `cbb52a8` hero. The latest cover is centered, alongside the previous cover and three actual article-page previews. Removed the new dark hover scrim; retained a small PDF affordance on hover/focus and direct original-PDF links (with page fragments for article previews). The removed reading CTA is not reintroduced. The current aligned catalogue, About, FAQ, SEO, YouTube channels, storage removal and six-month retention are preserved. The prior CSS entrance is restored; the pronounced hover lift is not reintroduced. Browser visual verification remains blocked by the existing policy. Earlier performance/image figures below describe that earlier revision, not this restored five-image hero.
 
