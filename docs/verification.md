@@ -1,6 +1,12 @@
 # Verification — 29 November 2026
 
-## Current follow-up: simplified magazine archive
+## Current follow-up: full collection from the supplied reference
+
+The clarified reference is the full collection grid: all ten PDFs appear in normal rows, five columns on desktop, three on tablets and two on phones. Removed the uncommitted horizontal shelf, arrow controls and navigation JavaScript. Covers have small corner radii; compact titles/dates and quiet View PDF / Download links are centered underneath. There is no pagination, carousel or show-more step. Existing colors and typography remain. This follows the reference's collection arrangement without adding prices, ratings, background lines or extra controls.
+
+Build and integrity checks pass. Both locale outputs contain all ten covers and original-PDF view/download actions. Other homepage sections and their styles remain unchanged. Browser screenshots and measured mobile overflow remain blocked by the existing local-preview policy; no visual execution is claimed.
+
+## Earlier follow-up: simplified magazine archive
 
 Reduced the whole catalogue to a heading, brief description and a quiet three-column cover grid (two columns on phones). Each entry shows only its cover, title, date, View PDF link and Download link. Removed the issue-count badge, sorting controls/handler, latest/volume labels, page/file-size metadata, document icons, cover shadows and colored/outlined action buttons. Download filenames and original-PDF destinations are preserved; the file size remains available in the download link's accessible name. Both links retain at least 44px height. No new library, runtime request or image is added.
 

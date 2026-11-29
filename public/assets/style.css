@@ -3,39 +3,35 @@
 /* Covers open the original PDFs. Focus dims the surroundings rather than moving the whole fan. */
 
 
-/* A quiet magazine archive: cover, title, date and text actions. */
-.library{padding-top:34px;padding-bottom:74px;scroll-margin-top:24px}
-.library-heading{margin-bottom:32px}
-.library-heading h2{font-size:30px;line-height:1.4;letter-spacing:-.65px}
-.library-heading p{font-size:14px;color:var(--muted);margin-top:8px;max-width:45ch}
-.book-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 40px}
-.issue-card{display:flex;flex-direction:column;min-width:0}
-.cover-link{display:block;aspect-ratio:650/903;background:var(--soft);outline-offset:5px}
+/* The reference's full collection: five covers across, all issues in normal rows. */
+.library{padding-top:30px;padding-bottom:62px;scroll-margin-top:24px}
+.library-heading{margin-bottom:28px}
+.library-heading h2{font-size:28px;line-height:1.4;letter-spacing:-.6px}
+.library-heading p{font-size:13px;color:var(--muted);margin-top:7px;max-width:45ch}
+.book-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px 24px}
+.issue-card{display:flex;flex-direction:column;min-width:0;text-align:center}
+.cover-link{display:block;aspect-ratio:650/903;background:var(--soft);border-radius:3px;overflow:hidden;outline-offset:4px}
 .cover-link img{width:100%;height:100%;object-fit:cover}
-.issue-details{padding-top:16px}
-.issue-card h3{font-size:18px;font-weight:550;line-height:1.55;letter-spacing:-.2px;min-height:3.1em}
-.issue-date{display:block;font-size:13px;line-height:1.7;color:var(--muted);margin-top:4px}
-.card-bottom{display:flex;align-items:center;flex-wrap:wrap;gap:0 21px;padding-top:9px;margin-top:auto}
-.card-bottom a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;line-height:1.6;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.issue-details{padding-top:12px}
+.issue-card h3{font-size:14px;font-weight:550;line-height:1.5;letter-spacing:-.1px;min-height:3em}
+.issue-date{display:block;font-size:12px;line-height:1.65;color:var(--muted);margin-top:3px}
+.card-bottom{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 16px;padding-top:5px;margin-top:auto}
+.card-bottom a{display:inline-flex;align-items:center;min-height:44px;font-size:12px;line-height:1.6;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .pdf-view{font-weight:550}
 .pdf-download{color:var(--muted);text-decoration-color:#b8aaa0}
 .card-bottom a:hover{color:#9e3c17;text-decoration-color:currentColor}
 .empty-state{padding:40px 15px;text-align:center;color:var(--muted)}
-@media(max-width:760px){
-  .book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 28px}
-}
+@media(max-width:900px){.book-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 25px}}
 @media(max-width:560px){
-  .library{padding-top:25px;padding-bottom:44px}
-  .library-heading{margin-bottom:25px}
-  .library-heading h2{font-size:27px}
-  .library-heading p{font-size:13px;line-height:1.8;margin-top:7px}
-  .book-grid{gap:27px 20px}
-  .issue-details{padding-top:12px}
-  .issue-card h3{font-size:16px;line-height:1.5;min-height:3em}
-  html[lang=te] .issue-card h3{line-height:1.6;min-height:3.2em}
-  .issue-date{font-size:12px;line-height:1.65;min-height:3.3em;margin-top:4px}
-  .card-bottom{gap:0 12px;padding-top:5px}
-  .card-bottom a{font-size:12px;min-height:44px}
+  .library{padding-top:24px;padding-bottom:38px}
+  .library-heading{margin-bottom:23px}
+  .library-heading h2{font-size:25px}
+  .library-heading p{font-size:12px;line-height:1.8;margin-top:6px}
+  .book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 20px}
+  .issue-details{padding-top:11px}
+  html[lang=te] .issue-card h3{font-size:15px;line-height:1.6;min-height:3.2em}
+  .issue-date{min-height:3.3em}
+  .card-bottom{gap:0 12px}
 }
 .about-section{padding-top:50px;padding-bottom:64px;border-top:1px solid var(--line)}.about-heading{max-width:800px}.about-heading h2,.youtube-heading h2,.reader-questions h2{font-size:32px;line-height:1.5;letter-spacing:-.7px}.about-heading>p{font-size:15px;color:var(--muted);margin-top:19px;max-width:780px}.about-editor{display:flex;align-items:center;gap:27px;margin:30px 0 40px;padding:23px;background:var(--soft);border-left:3px solid var(--accent);border-radius:3px;max-width:800px}.editor-portrait{width:140px;height:170px;background:#477686;overflow:hidden;position:relative;border-radius:3px;flex-shrink:0}.editor-portrait img{position:absolute;width:200%;max-width:none;right:0;bottom:0;height:auto}.about-editor h3{font-size:21px;line-height:1.7}.about-editor p{font-size:12px;color:var(--muted);margin-top:5px}.about-editor .publication-details{font-size:11px;margin-top:12px}.about-editor .text-link{font-size:11px;color:#9e3c17;margin-top:5px}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:33px 55px}.about-grid h3{font-size:18px;line-height:1.6;margin-bottom:11px}.about-grid p{font-size:14px;line-height:1.95;color:var(--muted);max-width:520px}/* 21st.dev thumbnail-player composition, adapted to static YouTube links. */
 .youtube-section{padding-top:48px;padding-bottom:64px;border-top:1px solid var(--line);scroll-margin-top:24px}
