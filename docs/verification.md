@@ -1,5 +1,7 @@
 # Verification — 29 November 2026
 
+Language-only follow-up: the rejected redesign was reverted. The original templates now generate English at `/` and Telugu at `/te/`, with localized reader pages and a header language switch. Build and source checks pass for 166 internal links/assets and both original PDF hashes. English visible text was checked for untranslated Telugu outside the language selector. The original hero, covers, sections and reader layout are retained; only language controls and text-fitting rules were added. This follow-up was not visually browser-tested because browser access to the local preview was blocked by the browser security policy. Browser checks below describe the earlier original version, not a new visual validation of the language addition.
+
 Local browser and source checks. The site has not been deployed, and no production latency or Lighthouse score is claimed.
 
 ## Source/build checks

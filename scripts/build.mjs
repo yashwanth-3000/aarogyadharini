@@ -1,5 +1,6 @@
 import { readFile, writeFile, mkdir, rm, cp, stat } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
+import { addLanguages } from './languages.mjs';
 const site=JSON.parse(await readFile('content/site.json','utf8'));
 site.url=process.env.SITE_URL || site.url;
 const issues=JSON.parse(await readFile('content/issues.json','utf8')).sort((a,b)=>b.published.localeCompare(a.published));
@@ -48,5 +49,6 @@ await writeFile('dist/robots.txt',site.url?`User-agent: *\nAllow: /\nSitemap: ${
 await writeFile('dist/feed.xml',`<?xml version="1.0" encoding="utf-8"?><rss version="2.0"><channel><title>${esc(site.title)}</title><link>${esc(site.url||'/')}</link><description>${esc(site.description)}</description><language>te</language>${issues.map(i=>`<item><title>${esc(i.title+' — '+i.dateLabel)}</title><link>${esc(site.url+href(i))}</link><guid isPermaLink="false">aarogyadarshini-${i.slug}</guid><description>${esc(i.description)}</description><pubDate>${new Date(i.published+'T00:00:00Z').toUTCString()}</pubDate></item>`).join('')}</channel></rss>`);
 if(site.url) await writeFile('dist/sitemap.xml',`<?xml version="1.0" encoding="utf-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/',...issues.map(href)].map(p=>`<url><loc>${esc(site.url+p)}</loc></url>`).join('')}</urlset>`);
 await writeFile('dist/_headers',`/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'\n/assets/*\n  Cache-Control: public, max-age=3600\n/issues/*\n  Cache-Control: public, max-age=3600\n`);
+await addLanguages(site,issues);
 const html=await readFile('dist/index.html');
 console.log(`Built ${issues.length} real issues, ${issues.reduce((a,i)=>a+i.pages,0)} reader pages. Homepage HTML: ${(html.length/1024).toFixed(1)} KB raw / ${(gzipSync(html).length/1024).toFixed(1)} KB gzip. Zero runtime dependencies.`);

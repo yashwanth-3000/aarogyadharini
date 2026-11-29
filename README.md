@@ -1,6 +1,6 @@
 # ఆరోగ్యదర్శిని · Aarogyadarshini
 
-A static, Telugu-first website for the free digital editions of the Aarogyadarshini health fortnightly, edited and published by Dr. Pavushetty Sreedhar. Includes the two supplied November 2026 issues, each with 52 pages, and the supplied anniversary images.
+A static website for the free digital editions of the Aarogyadarshini health fortnightly, edited and published by Dr. Pavushetty Sreedhar. It retains the original visual design, with English as the default website language and a Telugu switch at `/te/`. The magazine pages remain in their original Telugu. Includes the two supplied November 2026 issues, each with 52 pages, and the supplied anniversary images.
 
 ## Run locally
 
@@ -19,7 +19,7 @@ npm run check
 
 ## What works
 
-- Responsive Telugu catalogue, metadata search, date sorting, and saved issues.
+- English and Telugu versions of the original catalogue and reader, metadata search, date sorting, and shared saved issues. Language switching preserves the selected reader page.
 - Both complete 52-page editions; one prepared WebP page is requested at a time.
 - Page selector, previous/next buttons, keyboard arrows, zoom, dark reader background, fullscreen where supported, page-specific sharing.
 - Resume position, bookmarks, and reader background saved in the reader's browser. These do not sync between devices.

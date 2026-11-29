@@ -9,7 +9,9 @@ await walk(root);
 let linkCount=0;
 for(const file of files.filter(f=>extname(f)==='.html')) {
   const html=await readFile(file,'utf8');
-  assert(html.includes('<html lang="te">'),`Telugu language missing: ${file}`);
+  const locale=file.includes('/te/')?'te':'en';
+  assert(html.includes(`<html lang="${locale}">`),`Incorrect language: ${file}`);
+  assert(html.includes('data-language-link'),`Missing language switch: ${file}`);
   assert(!/<(?:script|img)[^>]+src="https?:\/\//.test(html),`Unexpected external script/image dependency: ${file}`);
   for(const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const value=match[1];
@@ -32,6 +34,9 @@ for(const source of sources) {
   assert.equal(digest,source.sha256,`Source modified: ${source.path}`);
 }
 const home=await readFile(`${root}/index.html`,'utf8');
+assert(home.includes('<html lang="en">'),'English must be the default');
+assert((await readFile(`${root}/te/index.html`,'utf8')).includes('<html lang="te">'),'Missing Telugu homepage');
+for(const issue of issues) assert((await readFile(`${root}/te/issues/${issue.slug}/index.html`,'utf8')).includes(`data-reader="${issue.slug}"`),'Missing Telugu reader');
 const css=await readFile(`${root}/assets/style.css`);
 const js=await readFile(`${root}/assets/app.js`);
 assert(home.length+css.length+js.length<64*1024,'HTML + CSS + JS should stay below 64 KB raw.');

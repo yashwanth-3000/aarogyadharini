@@ -13,6 +13,6 @@ const server = createServer(async (req,res)=>{
     const content=await readFile(path);
     res.writeHead(200,{'Content-Type':types[extname(path)]||'application/octet-stream','Cache-Control':'no-store'});
     res.end(req.method==='HEAD'?undefined:content);
-  } catch {res.writeHead(404,{'Content-Type':'text/html; charset=utf-8'});res.end(req.method==='HEAD'?undefined:await readFile(resolve(root,'404.html')));}
+  } catch {res.writeHead(404,{'Content-Type':'text/html; charset=utf-8'});res.end(req.method==='HEAD'?undefined:await readFile(resolve(root,req.url.startsWith('/te/')?'te/404.html':'404.html')));}
 });
 server.listen(Number(process.env.PORT || 4173),'127.0.0.1',()=>console.log(`Local: http://127.0.0.1:${server.address().port}`));

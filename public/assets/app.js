@@ -2,6 +2,12 @@
   'use strict';
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
+  const languageCopy=JSON.parse($('#language-copy')?.textContent || '{}');
+  const t=message=>languageCopy[message] ?? message;
+  function syncLanguageLinks(){
+    $$('[data-language-link]').forEach(link=>{const url=new URL(link.href);url.search=location.search;url.hash=location.hash;link.href=url.href;});
+  }
+  syncLanguageLinks();
   const storage = {
     get(key, fallback) {try {return JSON.parse(localStorage.getItem(`aarogya:${key}`)) ?? fallback;} catch {return fallback;}},
     set(key,value) {try {localStorage.setItem(`aarogya:${key}`,JSON.stringify(value));return true;} catch {return false;}}
@@ -19,7 +25,7 @@
     const persisted=storage.set('saved',saved);
     syncSaved();
     filterIssues();
-    toast(persisted?(removing?'దాచుకున్న సంచికల నుంచి తొలగించబడింది.':'ఈ పరికరంలో దాచుకున్న సంచికలకు జోడించబడింది.'):'ఈ సెషన్‌లో దాచబడింది. బ్రౌజర్ స్టోరేజ్ అందుబాటులో లేదు.');
+    toast(persisted?(removing?t('దాచుకున్న సంచికల నుంచి తొలగించబడింది.'):t('ఈ పరికరంలో దాచుకున్న సంచికలకు జోడించబడింది.')):t('ఈ సెషన్‌లో దాచబడింది. బ్రౌజర్ స్టోరేజ్ అందుబాటులో లేదు.'));
   }));
   let activeFilter='all';
   function filterIssues() {
@@ -34,7 +40,7 @@
     }
     $('#empty-state').hidden=count!==0;
     $('.next-issue').hidden=activeFilter!=='all'||!!query;
-    $('#results-status').textContent=`${count} సంచికలు కనిపిస్తున్నాయి.`;
+    $('#results-status').textContent=`${count} ${t('సంచికలు కనిపిస్తున్నాయి.')}`;
   }
   $$('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
     activeFilter=button.dataset.filter;
@@ -66,12 +72,12 @@
     if(img.getAttribute('src')!==src) {
       viewport.classList.add('loading');
       img.onload=()=>viewport.classList.remove('loading');
-      img.onerror=()=>{viewport.classList.remove('loading');toast('పేజీ లోడ్ కాలేదు. ఇంటర్నెట్ కనెక్షన్ చూసి, మళ్లీ ప్రయత్నించండి లేదా PDF తెరవండి.');};
+      img.onerror=()=>{viewport.classList.remove('loading');toast(t('పేజీ లోడ్ కాలేదు. ఇంటర్నెట్ కనెక్షన్ చూసి, మళ్లీ ప్రయత్నించండి లేదా PDF తెరవండి.'));};
       img.src=src;
     }
-    img.alt=`${originalAlt} — పేజీ ${current}`;
+    img.alt=`${originalAlt} — ${t('పేజీ')} ${current}`;
     $('#page-select').value=String(current);
-    $('#page-status').textContent=`పేజీ ${current} / ${total}`;
+    $('#page-status').textContent=`${t('పేజీ')} ${current} / ${total}`;
     $('#bottom-page-number').textContent=`${current} / ${total}`;
     $('#previous-page').disabled=current===1;
     $('#next-page').disabled=current===total;
@@ -79,6 +85,7 @@
     $('[data-next]').disabled=current===total;
     storage.set(`page:${slug}`,current);
     if(writeHistory) {const url=new URL(location.href);url.searchParams.set('page',String(current));history.replaceState(null,'',url);}
+    syncLanguageLinks();
     viewport.scrollLeft=0;
     if(scroll)shell.scrollIntoView({block:'start',behavior:'instant'});
   }
@@ -87,7 +94,7 @@
   if(query.has('page')) showPage(Number(query.get('page')));
   else {
     showPage(stored,{writeHistory:false});
-    if(current>1){$('#resume-note').hidden=false;$('#resume-note').textContent=`మీరు ఆపిన పేజీ ${current} నుంచి కొనసాగిస్తున్నారు.`;}
+    if(current>1){$('#resume-note').hidden=false;$('#resume-note').textContent=`${t('మీరు ఆపిన పేజీ')} ${current} ${t('నుంచి కొనసాగిస్తున్నారు.')}`.trim();}
   }
   $('#page-select').addEventListener('change',e=>showPage(Number(e.target.value),{scroll:true}));
   $('#previous-page').addEventListener('click',()=>showPage(current-1,{scroll:true}));
@@ -103,22 +110,22 @@
     zoomed=!zoomed;
     viewport.classList.toggle('zoomed',zoomed);
     $('#zoom-toggle').setAttribute('aria-pressed',String(zoomed));
-    $('#zoom-toggle').setAttribute('aria-label',zoomed?'సాధారణ పరిమాణం':'పేజీ పెద్దగా చూడండి');
+    $('#zoom-toggle').setAttribute('aria-label',zoomed?t('సాధారణ పరిమాణం'):t('పేజీ పెద్దగా చూడండి'));
     $('#zoom-toggle').textContent=zoomed?'Fit page':'Zoom +';
   });
   let dark=storage.get('reader-dark',false)===true;
-  function syncTheme(){shell.classList.toggle('dark',dark);$('#reader-theme').setAttribute('aria-pressed',String(dark));$('#reader-theme').setAttribute('aria-label',dark?'వెలుతురు నేపథ్యం':'చీకటి నేపథ్యం');}
+  function syncTheme(){shell.classList.toggle('dark',dark);$('#reader-theme').setAttribute('aria-pressed',String(dark));$('#reader-theme').setAttribute('aria-label',dark?t('వెలుతురు నేపథ్యం'):t('చీకటి నేపథ్యం'));}
   syncTheme();
   $('#reader-theme').addEventListener('click',()=>{dark=!dark;storage.set('reader-dark',dark);syncTheme();});
   if(!document.fullscreenEnabled)$('#fullscreen').hidden=true;
-  $('#fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await shell.requestFullscreen();}catch{toast('ఈ బ్రౌజర్‌లో పూర్తి తెర అందుబాటులో లేదు.');}});
-  document.addEventListener('fullscreenchange',()=>$('#fullscreen').setAttribute('aria-label',document.fullscreenElement?'పూర్తి తెర నుంచి బయటకు':'పూర్తి తెరలో చూడండి'));
+  $('#fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await shell.requestFullscreen();}catch{toast(t('ఈ బ్రౌజర్‌లో పూర్తి తెర అందుబాటులో లేదు.'));}});
+  document.addEventListener('fullscreenchange',()=>$('#fullscreen').setAttribute('aria-label',document.fullscreenElement?t('పూర్తి తెర నుంచి బయటకు'):t('పూర్తి తెరలో చూడండి')));
   $('#share-issue').addEventListener('click',async()=>{
     const url=new URL(location.href);url.hash='';url.searchParams.set('page',String(current));
     try {
       if(navigator.share)await navigator.share({title:document.title,url:url.href});
-      else if(navigator.clipboard){await navigator.clipboard.writeText(url.href);toast('లింక్ కాపీ చేయబడింది.');}
-      else toast('చిరునామా బార్‌లోని లింక్‌ను కాపీ చేసి పంపండి.');
-    }catch(error){if(error.name!=='AbortError')toast('చిరునామా బార్‌లోని లింక్‌ను కాపీ చేసి పంపండి.');}
+      else if(navigator.clipboard){await navigator.clipboard.writeText(url.href);toast(t('లింక్ కాపీ చేయబడింది.'));}
+      else toast(t('చిరునామా బార్‌లోని లింక్‌ను కాపీ చేసి పంపండి.'));
+    }catch(error){if(error.name!=='AbortError')toast(t('చిరునామా బార్‌లోని లింక్‌ను కాపీ చేసి పంపండి.'));}
   });
 })();

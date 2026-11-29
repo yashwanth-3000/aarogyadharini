@@ -15,6 +15,8 @@ Use a new date slug for each issue. The importer copies the original PDF unchang
 
 ## 2. Add catalogue metadata
 
+Provide English companion fields `titleEnglish`, `descriptionEnglish`, and `tagEnglish` for each issue and `titleEnglish` for every contents entry. Keep the original Telugu fields. `scripts/languages.mjs` generates both interfaces from the original visual templates; it does not translate the PDF or call an external service.
+
 Add an object in `content/issues.json`, matching an existing issue's fields. Set the publication date, printed date label, title, volume, issue number, page count, cover path, description, and tag. Use a cover path such as `/issues/2026-12-01/cover.webp`. List contents links only after checking their actual PDF page numbers. Use `topics: []` if no links are ready. The newest issue is selected by `published` date.
 
 The importer updates `content/sources.json` with the original PDF's SHA-256 and byte length. You can independently verify it on macOS:
