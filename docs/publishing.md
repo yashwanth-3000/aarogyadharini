@@ -15,7 +15,7 @@ Use a new date slug for each issue. The importer copies the original PDF unchang
 
 ## 2. Add catalogue metadata
 
-Add an object in `content/issues.json`, matching an existing issue's fields. Set the publication date, printed Telugu date label (`dateLabel`), English date label (`dateEnglish`), title, volume, issue number, page count, cover path, description, and tag. Provide `titleEnglish`, `descriptionEnglish`, and `tagEnglish` alongside the Telugu fields. Every contents entry needs `title` in Telugu, `titleEnglish`, and its verified PDF page number. Use a cover path such as `/issues/2026-12-01/cover.webp`. Use `topics: []` if no links are ready. The newest issue is selected by `published` date.
+Add an object in `content/issues.json`, matching an existing issue's fields. Set the publication date, printed date label, title, volume, issue number, page count, cover path, description, and tag. Use a cover path such as `/issues/2026-12-01/cover.webp`. List contents links only after checking their actual PDF page numbers. Use `topics: []` if no links are ready. The newest issue is selected by `published` date.
 
 The importer updates `content/sources.json` with the original PDF's SHA-256 and byte length. You can independently verify it on macOS:
 
@@ -33,7 +33,7 @@ npm run check
 npm run preview
 ```
 
-Check English `/` and Telugu `/te/` on phone and desktop: language switching, cover, first and last page, a dense-text page, contents links, and original PDF download. Both languages share the same original PDF and page images. The switch translates the website, not the publication. Search only covers metadata, not the page-image text. Saved issues and reading position are shared between language routes but specific to the browser/device.
+Check phone and desktop layouts, cover, first and last page, a dense-text page, contents links, and original PDF download. Search only covers metadata, not the page-image text. Saved issues and reading position are specific to the browser/device.
 
 ## 4. First deployment, when ready
 
