@@ -1,3 +1,7 @@
+# Issue catalogue
+
+The complete catalogue layout is adapted from [Product Listing Card by shadcnstore](https://21st.dev/@shadcnstore/components/product-card-1), demo 28227, retrieved through 21st.dev MCP. The image-first grid and consistent footer actions informed the implementation. Its product data, prices, shopping action, React/shadcn dependencies and hover shadow are not used. Real issue covers, bibliographic details and native PDF links are rendered with the existing static builder and palette. Large desktop layouts use four columns, narrower layouts three, and phones two.
+
 # YouTube section
 
 The layout was researched through the connected 21st.dev MCP tools and adapted from [Video Thumbnail Player by ravikatiyar162](https://21st.dev/@ravikatiyar162/components/video-thumbnail-player), demo 4586. Its thumbnail, play affordance and video caption composition informed the section. The implementation uses native HTML/CSS links to YouTube rather than the component's React modal, iframe, Lucide or shadcn runtime. Existing typography and palette are retained.

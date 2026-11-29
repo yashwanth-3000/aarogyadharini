@@ -1,6 +1,14 @@
 # Verification — 29 November 2026
 
-## Current follow-up: library heading and sort controls
+## Current follow-up: complete cover-led catalogue layout
+
+Replaced the full-width horizontal issue rows with a cover-led magazine grid: four columns on large desktops, three on narrower screens, and two on phones. Covers are the leading element, followed by the latest badge or volume/issue label, title, date, page count/file size and distinct View PDF / Download PDF actions. Phone actions stack into full-width targets of at least 44px. The section header now groups the count beside the title and incorporates the sort controls without a separate full-width toolbar. Adapted 21st.dev's retrieved Product Listing Card composition to native HTML/CSS; see `docs/design-sources.md`.
+
+Build and integrity checks pass: ten issues, 574 internal links/assets, ten original PDF hashes, 588 output files and about 63.3 KB raw combined homepage HTML/CSS/JavaScript. Both locale outputs were checked for all ten cards, unique/linked heading IDs, localized visible text, original-PDF view/download actions and a single latest badge. Source comparison confirms all other homepage sections and their styles, including the hero, are unchanged. No runtime dependency or image was added.
+
+Browser visual verification remains blocked by the existing policy. The new responsive layout is implemented and source-checked; no new website screenshots or measured phone overflow are claimed.
+
+## Earlier follow-up: library heading and sort controls
 
 Simplified the library introduction, grouped the count into a compact badge, and replaced the native dropdown with visible Newest first / Oldest first radio options. Phones receive two equal-width touch targets. The controls use the existing sort handler, native radio keyboard behavior, checked styling and explicit keyboard focus. Sorting is still omitted for zero/one issue. Catalogue cards and other sections are unchanged. 21st.dev's metadata-only segmented-control search informed this choice; no component-code retrieval or AI generation was used.
 
