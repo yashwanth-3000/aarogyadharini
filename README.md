@@ -17,9 +17,11 @@ npm run build
 npm run check
 ```
 
+A clean outline SVG redraw of the supplied winged medical emblem is used for the shared header/footer brand and browser icon. The hero opens the latest issue directly, without a search form.
+
 ## What works
 
-- English and Telugu catalogue and reader, a hero search for issues and topics, date sorting, and shared saved issues. Language switching preserves the selected reader page.
+- English and Telugu catalogue and reader, direct links to the latest issue, date sorting, and shared saved issues. Language switching preserves the selected reader page.
 - Both complete 52-page editions; one prepared WebP page is requested at a time.
 - Page selector, previous/next buttons, keyboard arrows, zoom, dark reader background, fullscreen where supported, page-specific sharing.
 - Resume position, bookmarks, and reader background saved in the reader's browser. These do not sync between devices.

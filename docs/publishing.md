@@ -35,7 +35,7 @@ npm run check
 npm run preview
 ```
 
-Check phone and desktop layouts, cover, first and last page, a dense-text page, contents links, and original PDF download. Search only covers metadata, not the page-image text. Saved issues and reading position are specific to the browser/device.
+Check phone and desktop layouts, cover, first and last page, a dense-text page, contents links, and original PDF download. Saved issues and reading position are specific to the browser/device.
 
 ## 4. First deployment, when ready
 

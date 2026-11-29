@@ -1,6 +1,12 @@
 # Verification — 29 November 2026
 
-## Current revision: supplied bookstore reference
+## Current revision: supplied emblem and hero follow-up
+
+At the user’s request, the supplied emblem is redrawn as a transparent outline vector in `public/assets/logo.svg`, with swept wings, an open circular shield and the medical staff/serpents. This SVG is reused in the header, footer, reader and 404 pages and favicon. Neither the generic book logo nor the screenshot PNG is used. The hero now uses a direct latest-issue CTA, an all-issues link and a larger cover stage with date/title; the ambiguous issue/volume numbers were removed from the hero. The search form, search JavaScript and obsolete empty-state search copy were removed. Saved filtering, date sorting, localized links and PDF downloads remain.
+
+Build and static integrity checks pass: 194 internal links/assets, both original PDF hashes, all assets under 25 MiB, and 51.8 KB raw combined homepage HTML/CSS/JavaScript. The logo is a code-native SVG redraw, with no embedded bitmap, scripts or external references. Generated pages were checked for the shared logo, SVG browser icon, both language links, absence of search inputs, and English visible-text coverage. Browser visual verification remains unavailable under the existing preview security block; no new screenshots or measured mobile overflow results are claimed.
+
+## Earlier revision: supplied bookstore reference
 
 The catalogue now follows the supplied screenshot: a compact header, cream background with subtle column guides, orange controls, left-aligned split hero with search, straight magazine covers, and a charcoal editor section. The layout uses the two real supplied issues and existing editor/history assets. English remains the default; `/te/` renders Telugu. Search submission moves to the results heading; saved issues, sorting, article links and the original one-image-at-a-time reader are retained.
 

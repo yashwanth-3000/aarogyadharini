@@ -31,15 +31,14 @@
   function filterIssues() {
     const cards=$$('[data-issue]');
     if(!cards.length)return;
-    const query=($('#issue-search')?.value || '').trim().toLocaleLowerCase();
     let count=0;
     for(const card of cards) {
-      const visible=card.dataset.search.includes(query)&&(activeFilter!=='saved'||saved.includes(card.dataset.issue));
+      const visible=activeFilter!=='saved'||saved.includes(card.dataset.issue);
       card.hidden=!visible;
       if(visible)count++;
     }
     $('#empty-state').hidden=count!==0;
-    $('.next-issue').hidden=activeFilter!=='all'||!!query;
+    $('.next-issue').hidden=activeFilter!=='all';
     $('#results-status').textContent=`${count} ${t('సంచికలు కనిపిస్తున్నాయి.')}`;
   }
   $$('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
@@ -47,16 +46,7 @@
     $$('[data-filter]').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button));});
     filterIssues();
   }));
-  $('#issue-search')?.addEventListener('input',filterIssues);
-  $('#library-search')?.addEventListener('submit',event=>{
-    event.preventDefault();
-    filterIssues();
-    $('#library').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-    const heading=$('#library h2');
-    heading.setAttribute('tabindex','-1');
-    heading.focus({preventScroll:true});
-  });
-  $('#reset-filters')?.addEventListener('click',()=>{$('#issue-search').value='';$('[data-filter="all"]').click();$('#issue-search').focus();});
+  $('#reset-filters')?.addEventListener('click',()=>{const all=$('[data-filter="all"]');all.click();all.focus();});
   $('#issue-sort')?.addEventListener('change',event=>{
     const direction=event.target.value==='oldest'?1:-1;
     $$('[data-issue]').sort((a,b)=>direction*a.dataset.date.localeCompare(b.dataset.date)).forEach(card=>$('.book-grid').insertBefore(card,$('.next-issue')));

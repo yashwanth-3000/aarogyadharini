@@ -2,17 +2,21 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 
 const phrases = {
+  'ఉచిత తెలుగు ఆరోగ్య పక్షపత్రిక': 'The free Telugu health fortnightly',
+  'ప్రతి పక్షం.': 'A fresh read.',
+  'ఒక కొత్త పఠనం.': 'Every fifteen days.',
+  'ఆరోగ్యం, జీవనశైలి, సమాజం గురించి మన తెలుగులో. ప్రతి సంచికను ఉచితంగా చదవండి, దాచుకోండి.': 'Explore health, wellbeing and everyday life in Telugu. Every issue is yours to read and keep, completely free.',
+  'అందరికీ ఉచితం. నమోదు అవసరం లేదు.': 'Free for everyone. No sign-up needed.',
+  'బుక్‌మార్క్ గుర్తుతో మీకు నచ్చిన సంచికలను ఇక్కడ దాచుకోండి.': 'Use the bookmark on an issue to save it here for later.',
+  'అన్ని సంచికలు పైన ఉన్నాయి. బుక్‌మార్క్‌లకు JavaScript అవసరం.': 'All issues are shown above. Bookmarks need JavaScript.',
   'తెలుగు ఆరోగ్య పక్షపత్రిక': 'Your Telugu health fortnightly',
   'మీ ఆరోగ్య గ్రంథాలయం.': 'Your health library.',
   'ఎప్పుడూ మీకోసం.': 'Always open.',
   'ఆరోగ్యం, జీవనశైలి, సమాజం గురించి చదవండి.': 'Good reading on health, wellbeing and everyday life.',
   'ప్రతి 15 రోజులకు కొత్త సంచిక. అందరికీ ఉచితం.': 'A new issue every 15 days. Free for everyone.',
-  'సంచిక లేదా విషయం వెతకండి': 'Find an issue or topic',
-  'వెతకండి': 'Search',
   'నమోదు అవసరం లేదు. చదవండి, డౌన్‌లోడ్ చేసుకోండి.': 'No sign-up. Just read, or download a copy.',
   'చదవడానికి కొత్తవి': 'Fresh from the press',
   'మంచి పఠనం.': 'Good reading.',
-  'ప్రతి పక్షం.': 'Every fortnight.',
   'మరో కొత్త సంచికతో మళ్లీ కలుద్దాం. అప్పటివరకు మీకు నచ్చిన సంచికను చదవండి.': 'A new issue is on its way. Until then, settle into one from the collection.',
   'చదువుతూ ఉండండి.': 'Keep reading.',
   'తెలుసుకుంటూ ఉండండి.': 'Keep learning.',
@@ -51,8 +55,6 @@ const phrases = {
   'అన్ని సంచికలు చూడండి': 'Show all issues',
   'అన్ని సంచికలు': 'All issues',
   'దాచుకున్నవి': 'Saved',
-  'సంచికలను వెతకండి': 'Search issues',
-  'సంచికను వెతకండి…': 'Find an issue…',
   'సంచికల క్రమం': 'Sort issues',
   'కొత్తవి ముందు': 'Newest first',
   'పాతవి ముందు': 'Oldest first',
@@ -62,8 +64,6 @@ const phrases = {
   'మీ ముందుకు ఆరోగ్యదర్శిని.': 'from Aarogyadarshini.',
   'RSS ద్వారా అనుసరించండి': 'Follow the RSS feed',
   'ఇక్కడ ఇంకా సంచికలు లేవు.': 'No issues on this shelf yet.',
-  'మరో పదంతో వెతకండి లేదా బుక్‌మార్క్ గుర్తుతో సంచికలను దాచుకోండి.': 'Try another search, or use the bookmark to save an issue.',
-  'అన్ని సంచికలు పైన ఉన్నాయి. శోధన, బుక్‌మార్క్‌లకు JavaScript అవసరం.': 'All issues are shown above. Search and bookmarks need JavaScript.',
   'ఈ సంచికలో': 'Inside this issue',
   'ముఖ్యమైన వ్యాసాలను': 'Open featured articles',
   'నేరుగా తెరవండి.': 'at their printed page.',
@@ -165,10 +165,6 @@ export async function addLanguages(site, issues) {
       html = html.replace(/href="(\/[^"#?]*)([^\"]*)"/g, (match,target,suffix) => {
         if (target === '/' || target === '/feed.xml' || /^\/issues\/\d{4}-\d{2}-\d{2}\/$/.test(target)) return `href="${prefix}${target}${suffix}"`;
         return match;
-      });
-      html = html.replace(/(<article[^>]*data-issue="([^"]+)"[^>]*data-search=")[^"]*(")/g, (_,start,slug,end)=>{
-        const issue=issues.find(item=>item.slug===slug);
-        return start+escape([issue.title,issue.titleEnglish,issue.dateLabel,issue.dateEnglish,issue.volume,issue.issue,...issue.topics.flatMap(topic=>[topic.title,topic.titleEnglish])].join(' ').toLowerCase())+end;
       });
       const pagePath = path === '/404.html' ? '/' : path;
       const switcher = `<div class="language-switch" role="group" aria-label="${locale==='en'?'Website language':'వెబ్‌సైట్ భాష'}"><a href="${pagePath}" lang="en" hreflang="en" data-language-link ${locale==='en'?'aria-current="page"':''}>EN</a><a href="/te${pagePath}" lang="te" hreflang="te" data-language-link ${locale==='te'?'aria-current="page"':''}>తెలుగు</a></div>`;
