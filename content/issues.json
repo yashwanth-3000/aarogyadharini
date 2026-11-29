@@ -12,11 +12,34 @@
     "tag": "వార్షికోత్సవ ప్రత్యేకం",
     "description": "ఆరోగ్యదర్శిని 12వ వార్షికోత్సవ సంచిక. ఆరోగ్యం, సమాజం, జీవనశైలిపై వ్యాసాలు — తెలుగులో, అందరికీ ఉచితంగా.",
     "topics": [
-      {"title":"పార్శ్వపు తలనొప్పి", "page":7},
-      {"title":"కీళ్ల నొప్పులు వేధిస్తున్నాయా?", "page":17},
-      {"title":"సందేహాలు–సమాధానాలు", "page":24},
-      {"title":"శలభాసనం", "page":45}
-    ]
+      {
+        "title": "పార్శ్వపు తలనొప్పి",
+        "page": 7,
+        "titleEnglish": "Understanding migraine",
+        "categoryEnglish": "Health"
+      },
+      {
+        "title": "కీళ్ల నొప్పులు వేధిస్తున్నాయా?",
+        "page": 17,
+        "titleEnglish": "Living with joint pain",
+        "categoryEnglish": "Wellbeing"
+      },
+      {
+        "title": "సందేహాలు–సమాధానాలు",
+        "page": 24,
+        "titleEnglish": "Your questions, answered",
+        "categoryEnglish": "Q&A"
+      },
+      {
+        "title": "శలభాసనం",
+        "page": 45,
+        "titleEnglish": "Yoga: the locust pose",
+        "categoryEnglish": "Movement"
+      }
+    ],
+    "titleEnglish": "The 12th anniversary issue",
+    "tagEnglish": "Anniversary edition",
+    "descriptionEnglish": "A special edition marking 12 years of Aarogyadarshini, with articles on health, everyday wellbeing and society."
   },
   {
     "slug": "2026-11-01",
@@ -30,6 +53,9 @@
     "cover": "/issues/2026-11-01/cover.webp",
     "tag": "పండుగ ప్రత్యేకం",
     "description": "దీపావళి శుభాకాంక్షలతో ఆరోగ్యదర్శిని పక్షపత్రిక. ఆరోగ్యం, జీవనశైలి, సమాజం గురించి ఈ సంచికలో చదవండి.",
-    "topics": []
+    "topics": [],
+    "titleEnglish": "The Diwali issue",
+    "tagEnglish": "Festival edition",
+    "descriptionEnglish": "The Diwali edition of Aarogyadarshini, bringing together Telugu articles on health, lifestyle and society."
   }
 ]

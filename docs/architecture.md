@@ -2,7 +2,7 @@
 
 ## Decision
 
-Use static HTML, CSS and small browser JavaScript. Store issue metadata in Git. Generate page images when an issue is published; serve them and the originals from a CDN. A new issue every 15 days means roughly 24–25 updates annually, so rebuilding on publication is a better starting point than querying a database for every visitor.
+Use static HTML, CSS and small browser JavaScript. Generate English as the default UI and Telugu at `/te/`. Both language routes share the same PDF/page assets and browser reading preferences, so bilingual navigation adds no translation API, database, or request-time compute. Store issue metadata in Git. Generate page images when an issue is published; serve them and the originals from a CDN. A new issue every 15 days means roughly 24–25 updates annually, so rebuilding on publication is a better starting point than querying a database for every visitor.
 
 ```text
 Publisher's PDF → one-time local image preparation

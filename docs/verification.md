@@ -1,28 +1,32 @@
-# Verification — 29 November 2026
+# Verification — English / Telugu mobile redesign
 
-Local browser and source checks. The site has not been deployed, and no production latency or Lighthouse score is claimed.
+29 November 2026. Local browser and build checks; the site has not been deployed. No production loading time or Lighthouse score is claimed.
 
-## Source/build checks
+## Source and build
 
-- `npm run build` and `npm run check` passed: 75 internal links/asset references, both original PDF SHA-256 receipts, all output assets below the 25 MiB Pages limit.
-- Both default preview and `SITE_URL=https://example.com` production-URL generation were built and checked; the final local build was restored to preview/noindex mode.
-- Homepage HTML is 14.6 KB raw, about 3.6 KB gzip. Homepage HTML + entire CSS + JavaScript is 41.8 KB raw. These figures exclude images and PDFs and do not represent a measured page-load time.
-- Both supplied PDFs have 52 pages. All 104 prepared page images exist. The originals in the repository match the supplied PDFs byte for byte.
+- English is generated at `/`, Telugu at `/te/`, with both localized readers and RSS feeds. The language links are ordinary anchors and work without JavaScript.
+- `npm run build` and `npm run check` pass: 162 internal links/assets, all localized readers, both source PDF hashes, and the 25 MiB per-file hosting limit.
+- Production URL generation with `SITE_URL=https://example.com` also passes. The final build is restored to local preview/noindex mode.
+- English homepage HTML is approximately 17.7 KB raw / 4.5 KB gzip. Homepage HTML + full CSS + JavaScript is approximately 71 KB raw / 15.4 KB gzip, excluding images and fonts. These are file sizes, not page-load measurements.
+- The headline font was reduced from 129 KB to 23 KB. Both fonts are local assets with included SIL Open Font Licenses. Browser resource inspection confirmed no external font host requests.
+- Both 52-page source PDFs remain unchanged. The current Telugu-route download completed and its SHA-256 matches the supplied original.
 
-## Chromium browser checks
+## Browser checks
 
-- Screenshots inspected at 1440×1000 desktop and 390×844 phone sizes. No horizontal document overflow at widths 320, 390, 768, or 1440 pixels.
-- All homepage images loaded, including the publication-history collage. Full-page screenshot capture uses reduced-motion preference for deterministic scrolling.
-- Telugu search returns the correct Diwali issue. Date sort, empty search, reset, save button, saved-issues filter and browser persistence work.
-- Deep link `?page=7`, next page, direct selection, first/last-page disabled states, zoom and isolated horizontal pan work. Reader background and last page persist across navigation.
-- A direct article link to page 17 fetched only `pages/17.webp` among magazine images. Full PDFs were not automatically fetched by catalogue or reader browsing.
-- PDF download completed, with its downloaded bytes independently SHA-256 matched to the supplied original.
-- The previous issue's last page loads and disables next-page navigation.
-- With JavaScript disabled, both catalogue PDF-download links remain available. Interactive image-page navigation requires JavaScript.
-- Missing-page navigation returns HTTP 404 and the custom page. Console inspection before the intentional 404 had zero errors or warnings; the expected missing-resource response is not an application failure.
+- Chromium screenshots inspected for desktop (1440×1000) and phone (390×844). English and Telugu homepages have no horizontal document overflow at 320, 360, 390, 768, 1024, and 1440 pixels. Both readers also fit 320-pixel screens.
+- At 390×844, the complete primary reading action appears in the first viewport. Phone bottom navigation and paging remain visible while reading or browsing.
+- The language switch updates the page language, headings, labels, feedback, and accessible names. Reader page number, archive search, and saved filter survive language switching.
+- Bookmark filtering, shared bookmarks between language routes, saved counts, English/Telugu searches, article-title metadata search, sort persistence in the URL, empty search and reset all pass.
+- With JavaScript disabled, navigation between English and Telugu and original PDF links remain available. Interactive reading controls require JavaScript.
+- Contents dialog opens, Escape closes it, and selecting the joint-pain article opens page 17. The native modal handles focus containment and restoration.
+- Reader page selection, first/last-page disabled states, last-page persistence, and background persistence pass. Zoom is proportional to available image width: a 380-pixel phone page becomes 570 pixels at 150%. The 400% limit disables further enlargement; sideways scrolling stays inside the viewer.
+- A deliberately aborted page-image request displays a retry state. Removing the failure and selecting “Try again” successfully loads the page. PDFs remain deferred until explicitly requested.
+- The Telugu custom missing-page route returns HTTP 404 with `lang="te"`. The expected aborted-request and missing-page console messages are intentional test cases, not unhandled application exceptions.
 
-## Limits
+## Review and limits
 
-Not tested in Safari, Firefox, a physical phone, or production hosting. The local preview server does not apply Cloudflare's `_headers`; those need deployment verification. Fullscreen and native sharing depend on browser support and are not claimed verified across devices. Representative rendered pages were visually inspected, not every page of both publications. Existing print artifacts, including garbled glyphs in original page headers, remain intact. The web catalogue searches metadata, not article-body text.
+Source review using the installed web-design-guidelines skill covered semantic buttons/links, icon labels, form labels, focus visibility, modal behaviour, loading/error feedback, translated state, reduced motion, image dimensions, local fonts, URL state, and safe-area-aware phone navigation. A missing accessible label on the phone reader’s back link was fixed during review.
 
-Local screenshots are in `output/playwright/` (excluded from Git): desktop and phone homepages, library, and reader states. They are QA artifacts, not publication assets.
+Not tested on a physical phone, Safari, Firefox, or production hosting. Local preview does not apply Cloudflare’s `_headers`; production security headers and caching still require deployment verification. Native sharing and desktop fullscreen remain browser-dependent. Original page images retain the publisher’s printed artifacts, including legacy-font defects. Website language switching does not translate the PDF. Search covers catalogue and verified contents metadata, not full article text.
+
+Screenshots are in `output/playwright/v2-*` and are excluded from Git. Representative rendered pages were visually inspected; no claim is made that every page of both issues was reviewed.
