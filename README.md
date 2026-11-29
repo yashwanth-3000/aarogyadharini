@@ -2,7 +2,7 @@
 
 A free digital library for the Aarogyadarshini Telugu health fortnightly, edited and published by Dr. Pavushetty Sreedhar. English is the default website language, with Telugu at `/te/`. PDFs remain in their original Telugu. The supplied publication emblem is a clean outline SVG.
 
-The centered hero contains actual magazine covers. Hover or keyboard focus dims the hero around the selected cover and reveals **View PDF**. On touch screens that label is always visible. The catalogue has aligned **View PDF** and **Download PDF** buttons. There are no saved-issue controls, account forms, reading-history storage, article-preview section or RSS links.
+The earlier centered five-card hero is restored: two real issue covers and three article-page previews, with the latest cover in the center. All preview cards open their original PDF; article previews request the matching PDF page. A small **View PDF** label appears on hover/focus and stays visible on touch screens. The catalogue has aligned **View PDF** and **Download PDF** buttons. There are no saved-issue controls, account forms, reading-history storage, article-preview section or RSS links.
 
 ## Run
 

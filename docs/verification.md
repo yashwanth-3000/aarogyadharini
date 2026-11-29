@@ -1,5 +1,10 @@
 # Verification — 29 November 2026
 
+## Current follow-up: restore the earlier hero only
+
+Restored the cream/orange centered headline and five-card fan from the earlier `cbb52a8` hero. The latest cover is centered, alongside the previous cover and three actual article-page previews. Removed the new dark hover scrim; retained a small PDF affordance on hover/focus and direct original-PDF links (with page fragments for article previews). The removed reading CTA is not reintroduced. The current aligned catalogue, About, FAQ, SEO, YouTube channels, storage removal and six-month retention are preserved. The prior CSS entrance is restored; the pronounced hover lift is not reintroduced. Browser visual verification remains blocked by the existing policy. Earlier performance/image figures below describe that earlier revision, not this restored five-image hero.
+
+
 ## Current revision: free six-month PDF library
 
 The hero now renders only actual issue covers and links directly to each original PDF. Pointer hover or keyboard focus applies a dark scrim behind the fan, dims the other covers and reveals “View PDF” on the selected cover. Touch layouts keep that label visible. The previous fan entrance/lift sequence and reading CTAs were removed. The catalogue has consistent title space and explicit document/download icons with labelled buttons. Save controls and all local/session storage were removed, as were the homepage article list, history block and RSS output.

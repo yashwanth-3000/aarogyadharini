@@ -8,12 +8,12 @@
     "en": "Browse the last six months of Aarogyadarshini, the Telugu health fortnightly by Dr. Pavushetty Sreedhar. View and download original magazine PDFs for free."
   },
   "heroTitle": {
-    "te": "ఆరోగ్యం గురించి. మన తెలుగులో.",
-    "en": "Health, in Telugu."
+    "te": "ఒక కొత్త పఠనం.",
+    "en": "A fresh read."
   },
   "heroDescription": {
-    "te": "ఆరోగ్యదర్శిని గత ఆరు నెలల సంచికలు, అందరికీ ఉచితం. ముఖచిత్రాన్ని ఎంచుకుని అసలు PDFను తెరవండి లేదా డౌన్‌లోడ్ చేసుకోండి.",
-    "en": "The last six months of Aarogyadarshini, free for everyone. Choose a cover to open the original PDF, or download a copy."
+    "te": "ఆరోగ్యం, జీవనశైలి, సమాజం గురించి మన తెలుగులో. ప్రతి సంచికను ఉచితంగా చదవండి, దాచుకోండి.",
+    "en": "Explore health, wellbeing and everyday life in Telugu. Every issue is yours to read and keep, completely free."
   },
   "viewPdf": {
     "te": "PDF చూడండి",
@@ -170,5 +170,9 @@
   "faqNav": {
     "te": "ప్రశ్నలు",
     "en": "Reader questions"
+  },
+  "heroTitleSecond": {
+    "te": "ప్రతి పక్షం.",
+    "en": "Every fifteen days."
   }
 }
