@@ -190,5 +190,9 @@
   "heroTitleSecond": {
     "te": "ప్రతి పక్షం.",
     "en": "Every fifteen days."
+  },
+  "downloadShort": {
+    "te": "డౌన్‌లోడ్",
+    "en": "Download"
   }
 }

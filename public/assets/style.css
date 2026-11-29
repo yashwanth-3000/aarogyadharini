@@ -3,77 +3,39 @@
 /* Covers open the original PDFs. Focus dims the surroundings rather than moving the whole fan. */
 
 
-/* Cover-led magazine shelf, adapted from 21st.dev's Product Listing Card. */
+/* A quiet magazine archive: cover, title, date and text actions. */
 .library{padding-top:34px;padding-bottom:74px;scroll-margin-top:24px}
-.library-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:33px}
-.section-heading{min-width:0}
-.library-title-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
-.section-heading h2{font-size:34px;line-height:1.3;letter-spacing:-.9px}
-.section-heading>p{font-size:14px;color:var(--muted);margin-top:10px}
-.library-count{display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;background:var(--soft);font-size:12px;line-height:1.7;color:var(--muted)}
-.library-count strong{font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
-.library-toolbar{flex-shrink:0}
-.sort-options{display:flex;gap:3px;min-width:0;margin:0;padding:3px;border:1px solid #d5c8be;border-radius:7px}
-.sort-options label{position:relative;cursor:pointer}
-.sort-options label>span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px 13px;border-radius:4px;font-size:12px;line-height:1.5;color:var(--muted)}
-.sort-options input:checked+span{background:var(--ink);color:var(--paper)}
-.sort-options input:focus-visible+span{outline:3px solid #a8411c;outline-offset:2px}
-.sort-options label:hover input:not(:checked)+span{background:var(--soft);color:var(--ink)}
-.book-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:42px 26px}
+.library-heading{margin-bottom:32px}
+.library-heading h2{font-size:30px;line-height:1.4;letter-spacing:-.65px}
+.library-heading p{font-size:14px;color:var(--muted);margin-top:8px;max-width:45ch}
+.book-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 40px}
 .issue-card{display:flex;flex-direction:column;min-width:0}
-.cover-link{display:block;aspect-ratio:650/903;background:var(--soft);box-shadow:2px 4px 9px #3c291a1a;outline-offset:5px}
+.cover-link{display:block;aspect-ratio:650/903;background:var(--soft);outline-offset:5px}
 .cover-link img{width:100%;height:100%;object-fit:cover}
 .issue-details{padding-top:16px}
-.issue-topline{display:flex;align-items:center;min-height:25px;margin-bottom:7px}
-.edition-label{font-size:11px;line-height:1.6;color:var(--muted)}
-.new-badge{display:inline-flex;align-items:center;padding:3px 8px;border-radius:3px;background:#ffe1d2;color:#883b1c;font-size:11px;font-weight:600;line-height:1.6}
-.issue-card h3{font-size:18px;line-height:1.5;letter-spacing:-.3px;min-height:3em}
-.issue-card h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.issue-date{display:block;font-size:12px;line-height:1.7;color:var(--muted);margin-top:7px;min-height:1.7em}
-.issue-format{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;font-size:11px;line-height:1.7;color:var(--muted);padding-top:12px;margin-top:auto}
-.card-bottom{display:grid;grid-template-columns:1fr 1.2fr;gap:8px;margin-top:13px}
-.card-bottom .button{font-size:12px;line-height:1.5;min-height:46px;padding:9px 6px;gap:6px;white-space:normal;text-align:center;border-radius:4px}
-.pdf-view svg{width:16px;height:19px}
-.pdf-download{border:1px solid #cbb7a8;background:transparent}
-.pdf-download:hover{background:var(--soft);border-color:#af9887}
-.pdf-download svg{width:17px;height:17px}
+.issue-card h3{font-size:18px;font-weight:550;line-height:1.55;letter-spacing:-.2px;min-height:3.1em}
+.issue-date{display:block;font-size:13px;line-height:1.7;color:var(--muted);margin-top:4px}
+.card-bottom{display:flex;align-items:center;flex-wrap:wrap;gap:0 21px;padding-top:9px;margin-top:auto}
+.card-bottom a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;line-height:1.6;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.pdf-view{font-weight:550}
+.pdf-download{color:var(--muted);text-decoration-color:#b8aaa0}
+.card-bottom a:hover{color:#9e3c17;text-decoration-color:currentColor}
 .empty-state{padding:40px 15px;text-align:center;color:var(--muted)}
-@media(max-width:1050px){
-  .book-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 25px}
-  .section-heading h2{font-size:30px}
-  .library-heading{gap:24px}
-}
 @media(max-width:760px){
-  .library-heading{align-items:flex-start;flex-direction:column;gap:21px;margin-bottom:27px}
-  .book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:35px 24px}
-  .library-toolbar{align-self:flex-end}
-  .issue-card h3{font-size:19px}
+  .book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 28px}
 }
 @media(max-width:560px){
   .library{padding-top:25px;padding-bottom:44px}
-  .library-heading{gap:19px;margin-bottom:26px}
-  .library-title-row{gap:9px 12px}
-  .section-heading h2{font-size:28px}
-  .section-heading>p{font-size:13px;line-height:1.8;margin-top:9px;max-width:34ch}
-  .library-count{font-size:11px;padding:3px 8px}
-  .library-toolbar{width:100%}
-  .sort-options label{flex:1}
-  .sort-options label>span{padding-inline:9px}
-  .book-grid{gap:30px 18px}
+  .library-heading{margin-bottom:25px}
+  .library-heading h2{font-size:27px}
+  .library-heading p{font-size:13px;line-height:1.8;margin-top:7px}
+  .book-grid{gap:27px 20px}
   .issue-details{padding-top:12px}
-  .issue-topline{min-height:24px;margin-bottom:6px}
-  .edition-label,.new-badge{font-size:10px}
-  .new-badge{padding:3px 7px}
-  .issue-card h3{font-size:16px;line-height:1.45;min-height:4.35em;letter-spacing:-.2px}
-  html[lang=te] .issue-card h3{line-height:1.6;min-height:4.8em}
-  .issue-date{font-size:12px;line-height:1.6;min-height:3.2em;margin-top:6px}
-  .issue-format{font-size:11px;padding-top:8px;gap:3px 7px}
-  .card-bottom{grid-template-columns:1fr;gap:8px;margin-top:12px}
-  .card-bottom .button{font-size:12px;min-height:44px;padding:9px 6px;gap:7px}
-}
-@media(max-width:370px){
-  .book-grid{column-gap:15px}
-  .section-heading h2{font-size:27px}
+  .issue-card h3{font-size:16px;line-height:1.5;min-height:3em}
+  html[lang=te] .issue-card h3{line-height:1.6;min-height:3.2em}
+  .issue-date{font-size:12px;line-height:1.65;min-height:3.3em;margin-top:4px}
+  .card-bottom{gap:0 12px;padding-top:5px}
+  .card-bottom a{font-size:12px;min-height:44px}
 }
 .about-section{padding-top:50px;padding-bottom:64px;border-top:1px solid var(--line)}.about-heading{max-width:800px}.about-heading h2,.youtube-heading h2,.reader-questions h2{font-size:32px;line-height:1.5;letter-spacing:-.7px}.about-heading>p{font-size:15px;color:var(--muted);margin-top:19px;max-width:780px}.about-editor{display:flex;align-items:center;gap:27px;margin:30px 0 40px;padding:23px;background:var(--soft);border-left:3px solid var(--accent);border-radius:3px;max-width:800px}.editor-portrait{width:140px;height:170px;background:#477686;overflow:hidden;position:relative;border-radius:3px;flex-shrink:0}.editor-portrait img{position:absolute;width:200%;max-width:none;right:0;bottom:0;height:auto}.about-editor h3{font-size:21px;line-height:1.7}.about-editor p{font-size:12px;color:var(--muted);margin-top:5px}.about-editor .publication-details{font-size:11px;margin-top:12px}.about-editor .text-link{font-size:11px;color:#9e3c17;margin-top:5px}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:33px 55px}.about-grid h3{font-size:18px;line-height:1.6;margin-bottom:11px}.about-grid p{font-size:14px;line-height:1.95;color:var(--muted);max-width:520px}/* 21st.dev thumbnail-player composition, adapted to static YouTube links. */
 .youtube-section{padding-top:48px;padding-bottom:64px;border-top:1px solid var(--line);scroll-margin-top:24px}

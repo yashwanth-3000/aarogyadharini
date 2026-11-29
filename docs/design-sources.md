@@ -1,6 +1,6 @@
 # Issue catalogue
 
-The complete catalogue layout is adapted from [Product Listing Card by shadcnstore](https://21st.dev/@shadcnstore/components/product-card-1), demo 28227, retrieved through 21st.dev MCP. The image-first grid and consistent footer actions informed the implementation. Its product data, prices, shopping action, React/shadcn dependencies and hover shadow are not used. Real issue covers, bibliographic details and native PDF links are rendered with the existing static builder and palette. Large desktop layouts use four columns, narrower layouts three, and phones two.
+The catalogue layout began from [Product Listing Card by shadcnstore](https://21st.dev/@shadcnstore/components/product-card-1), demo 28227, retrieved through 21st.dev MCP. It has since been simplified to a three-column cover grid on desktop and two columns on phones, with only title, date and native View PDF / Download text links. Product data, prices, shopping actions, React/shadcn dependencies and hover shadows are not used. Sorting, badges, extra bibliographic metadata and filled/outlined buttons were removed at the user's request for a quieter layout.
 
 # YouTube section
 

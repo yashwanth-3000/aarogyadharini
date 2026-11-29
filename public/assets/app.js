@@ -10,10 +10,7 @@
   syncLanguageLinks();
   let toastTimer;
   function toast(message) {const el=$('#toast');if(!el)return;el.textContent=message;el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),3500);}
-  $('#issue-sort')?.addEventListener('change',event=>{
-    const direction=event.target.value==='oldest'?1:-1;
-    $$('[data-issue]').sort((a,b)=>direction*a.dataset.date.localeCompare(b.dataset.date)).forEach(card=>$('.book-grid').append(card));
-  });
+
 
   const reader=$('[data-reader]');
   if(!reader)return;
