@@ -10,7 +10,7 @@ export function homePage({head,site,latest,issues,brand,mark,arrow,href,image,es
 <div class="masthead"><header class="header wrap">${brand}<nav aria-label="ప్రధాన నావిగేషన్"><a href="#library">సంచికలు</a><a href="#about">మా గురించి</a><a href="#journey">మా ప్రయాణం</a></nav><a class="header-cta" href="${href(latest)}">తాజా సంచిక ${arrow}</a></header></div>
 <main id="main" class="page-grid">
 <section class="hero" aria-labelledby="hero-title"><div class="wrap">
-  <div class="hero-copy"><h1 id="hero-title">మీ <em>ఆరోగ్య నేస్తం.</em><br>ప్రతి పక్షం మీ కోసం.</h1><p class="hero-description">ఆరోగ్యం, జీవనశైలి, సమాజం గురించి మన తెలుగులో.<br>ప్రతి సంచిక ఉచితం. నమోదు అవసరం లేదు.</p><a class="hero-read" href="${href(latest)}"><span aria-hidden="true"></span>తాజా సంచిక చదవండి</a></div>
+  <div class="hero-copy"><h1 id="hero-title">ప్రతి పక్షం.<br>ఒక కొత్త పఠనం.</h1><p class="hero-description">ఆరోగ్యం, జీవనశైలి, సమాజం గురించి మన తెలుగులో. ప్రతి సంచికను ఉచితంగా చదవండి, దాచుకోండి.</p><a class="hero-read button primary" href="${href(latest)}">తాజా సంచిక చదవండి <span aria-hidden="true">↗</span></a></div>
   <div class="hero-fan" role="group" aria-label="తాజా సంచికలు, ముఖ్యమైన వ్యాసాలు">
     ${topicCard(latest.topics[1],'fan-outer-left')}
     <a class="fan-card fan-inner-left" href="${href(previous)}">${image(previous)}</a>

@@ -1,6 +1,6 @@
 # ఆరోగ్యదర్శిని · Aarogyadarshini
 
-A static website for the free digital editions of the Aarogyadarshini health fortnightly, edited and published by Dr. Pavushetty Sreedhar. Its centered dark hero and fanned magazine cards follow the supplied hero reference, above a cream bookstore-style catalogue, with English as the default website language and a Telugu switch at `/te/`. The magazine pages remain in their original Telugu. Includes the two supplied November 2026 issues, each with 52 pages, and the supplied anniversary images.
+A static website for the free digital editions of the Aarogyadarshini health fortnightly, edited and published by Dr. Pavushetty Sreedhar. Its centered hero and fanned magazine cards follow the supplied layout reference while retaining the original cream/orange palette and typography, with English as the default website language and a Telugu switch at `/te/`. The magazine pages remain in their original Telugu. Includes the two supplied November 2026 issues, each with 52 pages, and the supplied anniversary images.
 
 ## Run locally
 
@@ -17,7 +17,7 @@ npm run build
 npm run check
 ```
 
-A clean outline SVG redraw of the supplied winged medical emblem is used for the shared header/footer brand and browser icon. The hero opens the latest issue directly, without a search form. Its five static cards link to the two real issue covers and three articles from the latest edition; they do not represent five different issues.
+A clean outline SVG redraw of the supplied winged medical emblem is used for the shared header/footer brand and browser icon. The hero opens the latest issue directly, without a search form. Its five static cards link to the two real issue covers and three articles from the latest edition; they do not represent five different issues. A short CSS opening sequence fans the cards out; hover/focus interactions lift the selected card. Reduced-motion preferences disable animation.
 
 ## What works
 

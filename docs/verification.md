@@ -1,6 +1,14 @@
 # Verification — 29 November 2026
 
-## Current revision: centered fan hero reference
+## Current revision: original styling with fan layout and motion
+
+Per the user’s correction, only the reference’s centered/fanned arrangement is retained. The original cream `#fbf7f4`, ink `#30302e`, orange `#ff8758`, native sans-serif typography and 650 headline weight are restored, along with the earlier headline/description and rectangular orange CTA. The reference’s black header/background, white text, italic phrase and outlined pill button are removed. The SVG logo uses its normal blue without a brightness filter.
+
+CSS adds one short entrance: the copy settles in and the five cards spread from a centered stack with a small stagger. Pointer hover lifts a card and nudges the CTA arrow; keyboard focus lifts the selected card and cancels its entrance animation. The entrance uses backwards fill, so it releases transform control when finished and does not override subsequent hover/focus transforms. There is no continuous motion or animation dependency. Reduced-motion preferences disable all animations/transitions and display the final fan immediately.
+
+Build and static checks pass; local browser access remains blocked by the prior preview policy. Actual animation playback, screenshots and mobile rendering have not been newly verified.
+
+## Earlier revision: centered fan hero reference
 
 The hero follows the newly supplied screenshot: dark background, centered two-line headline with a muted italic phrase, brief description, one outlined pill CTA, and five overlapping cards. The latest cover is centered and upright; the previous cover and three real article pages fan out around it. Every card links to its actual issue or page. There are still two actual editions. Header colors match the hero, while the catalogue below retains its cream bookstore style. English, Telugu, SVG branding and the removal of search are retained.
 
