@@ -1,0 +1,4 @@
+{
+  "pages": 52,
+  "preparation": "pdftoppm scale-to 2000, cwebp quality 83; original PDF unchanged"
+}

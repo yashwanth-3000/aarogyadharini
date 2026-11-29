@@ -1,0 +1,14 @@
+[
+  {
+    "path": "/issues/2026-11-16/original.pdf",
+    "bytes": 19816657,
+    "sha256": "34fa9dff4577c0776ff4af9d404b544ccafa9908802544e5a50d07a1d7dae17d",
+    "pages": 52
+  },
+  {
+    "path": "/issues/2026-11-01/original.pdf",
+    "bytes": 20519975,
+    "sha256": "b8651c8be1657273f3319fa9765cf79c94c21b17f7eb4efb89234d584785cf9f",
+    "pages": 52
+  }
+]
