@@ -1,15 +1,24 @@
 // Reference-led bookstore layout, using only the supplied publication assets.
 export function homePage({head,site,latest,issues,brand,mark,arrow,href,image,esc,card,footer,toast}) {
+  const previous=issues[1] || latest;
+  const topicCard=(topic,position)=>{
+    if(!topic) return `<a class="fan-card ${position}" href="${href(previous)}">${image(previous)}</a>`;
+    return `<a class="fan-card ${position}" href="${href(latest)}?page=${topic.page}"><img src="/issues/${latest.slug}/pages/${topic.page}.webp" alt="${esc(topic.title)}" width="1545" height="2000" loading="lazy" decoding="async" fetchpriority="low"></a>`;
+  };
   return `${head('ఆరోగ్యం కోసం. అందరి కోసం.',site.description)}<body class="catalogue-page">
 <a class="skip" href="#main">విషయానికి వెళ్లండి</a>
-<header class="header wrap">${brand}<nav aria-label="ప్రధాన నావిగేషన్"><a href="#library">సంచికలు</a><a href="#about">మా గురించి</a><a href="#journey">మా ప్రయాణం</a></nav><a class="header-cta" href="${href(latest)}">తాజా సంచిక ${arrow}</a></header>
+<div class="masthead"><header class="header wrap">${brand}<nav aria-label="ప్రధాన నావిగేషన్"><a href="#library">సంచికలు</a><a href="#about">మా గురించి</a><a href="#journey">మా ప్రయాణం</a></nav><a class="header-cta" href="${href(latest)}">తాజా సంచిక ${arrow}</a></header></div>
 <main id="main" class="page-grid">
-<section class="hero wrap">
-  <div class="hero-copy"><p class="hero-kicker">ఉచిత తెలుగు ఆరోగ్య పక్షపత్రిక</p><h1>ప్రతి పక్షం.<br>ఒక కొత్త పఠనం.</h1><p class="hero-description">ఆరోగ్యం, జీవనశైలి, సమాజం గురించి మన తెలుగులో. ప్రతి సంచికను ఉచితంగా చదవండి, దాచుకోండి.</p>
-  <div class="hero-actions"><a class="button primary" href="${href(latest)}">తాజా సంచిక చదవండి <span aria-hidden="true">↗</span></a><a class="button hero-browse" href="#library">అన్ని సంచికలు <span aria-hidden="true">↓</span></a></div>
-  <p class="hero-footnote"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor"/><path d="m6 10 3 3 5-6" stroke="currentColor" stroke-width="1.5"/></svg> అందరికీ ఉచితం. నమోదు అవసరం లేదు.</p></div>
-  <div class="hero-visual"><div class="hero-edition"><span>తాజా సంచిక</span><time datetime="${latest.published}">${esc(latest.dateLabel)}</time></div><div class="hero-shelf"><a class="hero-book" href="${href(latest)}" aria-label="తాజా సంచిక చదవండి">${image(latest,'featured-cover',true)}</a></div><a class="feature-caption" href="${href(latest)}"><span><small>${latest.pages} పేజీలు · సంపుటి ${latest.volume}</small>${esc(latest.title)}</span><span class="round-arrow" aria-hidden="true">↗</span></a></div>
-</section>
+<section class="hero" aria-labelledby="hero-title"><div class="wrap">
+  <div class="hero-copy"><h1 id="hero-title">మీ <em>ఆరోగ్య నేస్తం.</em><br>ప్రతి పక్షం మీ కోసం.</h1><p class="hero-description">ఆరోగ్యం, జీవనశైలి, సమాజం గురించి మన తెలుగులో.<br>ప్రతి సంచిక ఉచితం. నమోదు అవసరం లేదు.</p><a class="hero-read" href="${href(latest)}"><span aria-hidden="true"></span>తాజా సంచిక చదవండి</a></div>
+  <div class="hero-fan" role="group" aria-label="తాజా సంచికలు, ముఖ్యమైన వ్యాసాలు">
+    ${topicCard(latest.topics[1],'fan-outer-left')}
+    <a class="fan-card fan-inner-left" href="${href(previous)}">${image(previous)}</a>
+    <a class="fan-card fan-center" href="${href(latest)}">${image(latest,'featured-cover',true)}</a>
+    ${topicCard(latest.topics[0],'fan-inner-right')}
+    ${topicCard(latest.topics.at(-1),'fan-outer-right')}
+  </div>
+</div></section>
 <section class="library wrap" id="library"><div class="section-heading"><div><h2>చదవడానికి కొత్తవి</h2><p>మీకు నచ్చిన సంచికను ఎంచుకోండి.</p></div><a class="text-link" href="${href(latest)}">తాజా సంచిక చదవండి ${arrow}</a></div>
 <div class="library-toolbar"><div class="filters" role="group" aria-label="సంచికలను వడపోయండి"><button type="button" data-filter="all" class="active" aria-pressed="true">అన్ని సంచికలు <span>${issues.length}</span></button><button type="button" data-filter="saved" aria-pressed="false">దాచుకున్నవి</button></div><label class="sort-label"><span class="sr-only">సంచికల క్రమం</span><select id="issue-sort"><option value="newest">కొత్తవి ముందు</option><option value="oldest">పాతవి ముందు</option></select></label></div>
 <p id="results-status" class="sr-only" role="status" aria-live="polite"></p><div class="book-grid">${issues.map(card).join('')}<aside class="next-issue"><span class="next-calendar" aria-hidden="true"><span>15</span></span><h3>మంచి పఠనం.<br>ప్రతి పక్షం.</h3><p>మరో కొత్త సంచికతో మళ్లీ కలుద్దాం. అప్పటివరకు మీకు నచ్చిన సంచికను చదవండి.</p><a class="text-link" href="/feed.xml">RSS ద్వారా అనుసరించండి ${arrow}</a></aside></div>

@@ -2,6 +2,13 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 
 const phrases = {
+  'మీ ఆరోగ్య నేస్తం.': 'Your health companion.',
+  'మీ ': 'Your ',
+  'ఆరోగ్య నేస్తం.': 'health companion.',
+  'ప్రతి పక్షం మీ కోసం.': 'Every fifteen days.',
+  'ఆరోగ్యం, జీవనశైలి, సమాజం గురించి మన తెలుగులో.': 'Health, wellbeing and everyday life, in Telugu.',
+  'ప్రతి సంచిక ఉచితం. నమోదు అవసరం లేదు.': 'Every issue is free. No sign-up needed.',
+  'తాజా సంచికలు, ముఖ్యమైన వ్యాసాలు': 'Recent issues and featured articles',
   'ఉచిత తెలుగు ఆరోగ్య పక్షపత్రిక': 'The free Telugu health fortnightly',
   'ప్రతి పక్షం.': 'A fresh read.',
   'ఒక కొత్త పఠనం.': 'Every fifteen days.',

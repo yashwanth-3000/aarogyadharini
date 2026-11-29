@@ -1,6 +1,14 @@
 # Verification — 29 November 2026
 
-## Current revision: supplied emblem and hero follow-up
+## Current revision: centered fan hero reference
+
+The hero follows the newly supplied screenshot: dark background, centered two-line headline with a muted italic phrase, brief description, one outlined pill CTA, and five overlapping cards. The latest cover is centered and upright; the previous cover and three real article pages fan out around it. Every card links to its actual issue or page. There are still two actual editions. Header colors match the hero, while the catalogue below retains its cream bookstore style. English, Telugu, SVG branding and the removal of search are retained.
+
+The fan uses responsive CSS transforms, smaller dimensions on phones, visible keyboard focus and reduced-motion handling; no new JavaScript, dependency, backend or database was added. Article preview cards reuse existing static page images at low fetch priority, and the latest cover is the sole high-priority image. No full PDFs are preloaded. Five hero images total about 982 KiB before transfer headers/caching; this is an asset-size figure, not a measured loading time.
+
+Build/link integrity, English/Telugu text and hero structure checks passed. This revision remains unverified in a browser because the local preview security block still applies; no screenshots, measured overflow or executed interactions are claimed.
+
+## Earlier revision: supplied emblem and hero follow-up
 
 At the user’s request, the supplied emblem is redrawn as a transparent outline vector in `public/assets/logo.svg`, with swept wings, an open circular shield and the medical staff/serpents. This SVG is reused in the header, footer, reader and 404 pages and favicon. Neither the generic book logo nor the screenshot PNG is used. The hero now uses a direct latest-issue CTA, an all-issues link and a larger cover stage with date/title; the ambiguous issue/volume numbers were removed from the hero. The search form, search JavaScript and obsolete empty-state search copy were removed. Saved filtering, date sorting, localized links and PDF downloads remain.
 
