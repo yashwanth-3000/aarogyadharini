@@ -1,44 +1,42 @@
 # ఆరోగ్యదర్శిని · Aarogyadarshini
 
-A static website for the free digital editions of the Aarogyadarshini health fortnightly, edited and published by Dr. Pavushetty Sreedhar. Its centered hero and fanned magazine cards follow the supplied layout reference while retaining the original cream/orange palette and typography, with English as the default website language and a Telugu switch at `/te/`. The magazine pages remain in their original Telugu. Includes the two supplied November 2026 issues, each with 52 pages, and the supplied anniversary images.
+A free digital library for the Aarogyadarshini Telugu health fortnightly, edited and published by Dr. Pavushetty Sreedhar. English is the default website language, with Telugu at `/te/`. PDFs remain in their original Telugu. The supplied publication emblem is a clean outline SVG.
 
-## Run locally
+The centered hero contains actual magazine covers. Hover or keyboard focus dims the hero around the selected cover and reveals **View PDF**. On touch screens that label is always visible. The catalogue has aligned **View PDF** and **Download PDF** buttons. There are no saved-issue controls, account forms, reading-history storage, article-preview section or RSS links.
 
-Requires Node.js 22 or newer. No package installation, framework, or runtime dependencies.
+## Run
+
+Requires Node.js 22 or newer. No package installation or runtime dependencies.
 
 ```sh
 npm run dev
 ```
 
-Open http://127.0.0.1:4173. After changing source, rebuild with `npm run build` and reload. `npm run preview` serves an existing build. This is a development server, not a production server.
+Open `http://127.0.0.1:4173/`. Rebuild with `npm run build` and refresh after source changes. `npm run preview` serves an existing build.
 
 ```sh
 npm run build
 npm run check
 ```
 
-A clean outline SVG redraw of the supplied winged medical emblem is used for the shared header/footer brand and browser icon. The hero opens the latest issue directly, without a search form. Its five static cards link to the two real issue covers and three articles from the latest edition; they do not represent five different issues. A short CSS opening sequence fans the cards out; hover/focus interactions lift the selected card. Reduced-motion preferences disable animation.
+## Publication and retention
 
-## What works
+`content/issues.json` holds publication metadata; `content/copy.json` holds the English/Telugu homepage text; `content/site.json` holds identity and the two publisher-supplied YouTube channel links.
 
-- English and Telugu catalogue and reader, direct links to the latest issue, date sorting, and shared saved issues. Language switching preserves the selected reader page.
-- Both complete 52-page editions; one prepared WebP page is requested at a time.
-- Page selector, previous/next buttons, keyboard arrows, zoom, dark reader background, fullscreen where supported, page-specific sharing.
-- Resume position, bookmarks, and reader background saved in the reader's browser. These do not sync between devices.
-- Original, unchanged PDF downloads. The supplied PDFs contain legacy Telugu text encoding; the reader preserves the visual pages without claiming searchable article text.
-- HTML catalogue and PDF links work without JavaScript. Interactive page turning needs JavaScript.
-- RSS, production canonical URLs and sitemap, custom 404, security headers for Cloudflare Pages.
+Only issues published within the previous **six calendar months**, through the build date in India, are included in `dist/`. Expired and future editions are excluded from the public HTML, sitemap, PDFs and reader assets. `dist/library.json` records the build date and cutoff. Private source files and Git history are preserved; the build does not delete originals.
 
-## Cost and deployment
+Rebuild and deploy when publishing a new issue so the public window advances. An already-deployed static site cannot remove old files without another deployment. `BUILD_DATE=YYYY-MM-DD` supports reproducible retention checks.
 
-See [the architecture and cost plan](docs/architecture.md) and [the fortnightly publishing guide](docs/publishing.md).
+The original PDFs are fetched only after a visitor chooses a PDF link. The optional image reader still requests one selected page at a time and supports page links, zoom, a temporary background setting, sharing and fullscreen where available. It does not store bookmarks, preferences or reading position.
 
-Build command: `npm run build`. Output directory: `dist`. Set `SITE_URL` to the final HTTPS origin, for example `https://your-domain.example` with no trailing slash, when connecting Cloudflare Pages. This creates correct canonical URLs, absolute RSS links, and sitemap. Without it, builds deliberately send `noindex` and disallow crawling as a preview safeguard. **No deployment has been performed.**
+## About, YouTube and search visibility
 
-There is no API, server function, database, login, tracking service, or payment integration. Ordinary reading needs only CDN-served static files.
+The homepage explains the publication, editor, free access, language options and retention policy. Its reader FAQ is visible HTML. The YouTube section links both channels supplied by the publisher, without embedded players, remote thumbnails or automatic video/API requests.
 
-## Content and provenance
+Production builds add localized titles/descriptions, canonical and reciprocal language links, Open Graph/social metadata, JSON-LD for the publication/editor/issues/FAQ and a sitemap. See [SEO notes](docs/seo.md). Set `SITE_URL` to the final HTTPS origin without a trailing slash. Without it, previews intentionally remain `noindex`.
 
-`content/issues.json` is the catalogue. `content/site.json` holds identity and site configuration. `public/issues/<date>/original.pdf` preserves each supplied PDF; `content/sources.json` records its SHA-256. The corresponding `pages/` images and `cover.webp` are prepared locally once. The build only copies assets and generates HTML.
+No deployment has been performed. Build command: `npm run build`; output: `dist`. There is no database, payment service, login, tracking script or request-time application server. See [architecture](docs/architecture.md), [publishing](docs/publishing.md) and [verification](docs/verification.md).
 
-The original publications include printed subscription prices and advertising. The website presents the **digital editions** as free, per the publisher's instructions. All publication assets retain their owners' rights; no open-source content license is assumed.
+## Original content
+
+`public/issues/<date>/original.pdf` preserves each supplied PDF. `content/sources.json` records its SHA-256. The original magazines include print prices and advertising; digital access here is free. Publication assets retain their owners’ rights. No open-source content licence is assumed.

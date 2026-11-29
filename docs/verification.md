@@ -1,5 +1,18 @@
 # Verification — 29 November 2026
 
+## Current revision: free six-month PDF library
+
+The hero now renders only actual issue covers and links directly to each original PDF. Pointer hover or keyboard focus applies a dark scrim behind the fan, dims the other covers and reveals “View PDF” on the selected cover. Touch layouts keep that label visible. The previous fan entrance/lift sequence and reading CTAs were removed. The catalogue has consistent title space and explicit document/download icons with labelled buttons. Save controls and all local/session storage were removed, as were the homepage article list, history block and RSS output.
+
+A detailed bilingual About section explains the publication/editor, original PDFs, six-month retention, free access and language options. A visible native FAQ supports reader questions. Both YouTube channels supplied by the user are linked, attributed to Dr. P. Sreedhar, without video embeds or API requests. Publication facts are sourced in `docs/seo.md`; no channel statistics or medical claims were invented.
+
+Build-time retention was checked at the current date, a future date with one expired issue, and a fully empty window. Expired directories/PDFs/readers were absent from `dist/` and the production sitemap; private originals still match their receipts. Unit assertions cover inclusive cutoffs, future exclusion and leap-year/month-end clamping. Production English/Telugu builds were parsed for canonical/hreflang/x-default links, valid JSON-LD, publication/FAQ data, channel attribution and noindex error pages. The final build is restored to the current preview date.
+
+Both-language HTML checks cover unique IDs, no untranslated English-page Telugu apart from the language switch, direct PDF hero links, a single high-priority cover, no article images/PDF preloads in the homepage, and removed features. Build/integrity checks pass. Homepage HTML is about 14.2 KB raw / 4.1 KB gzip; combined HTML/CSS/JS about 41.7 KB raw, excluding images/PDFs. The two hero covers total about 193 KiB, down from about 982 KiB for the previous cover/article fan; these are source asset sizes, not measured load times.
+
+**Visual verification limit:** the existing local-browser security block still prevents new browser screenshots, executed hover/touch interactions and measured mobile overflow checks. Source/build/HTTP checks do not establish visual rendering or production performance. No deployment has been performed.
+
+
 ## Current revision: original styling with fan layout and motion
 
 Per the user’s correction, only the reference’s centered/fanned arrangement is retained. The original cream `#fbf7f4`, ink `#30302e`, orange `#ff8758`, native sans-serif typography and 650 headline weight are restored, along with the earlier headline/description and rectangular orange CTA. The reference’s black header/background, white text, italic phrase and outlined pill button are removed. The SVG logo uses its normal blue without a brightness filter.

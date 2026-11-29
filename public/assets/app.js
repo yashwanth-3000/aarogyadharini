@@ -8,50 +8,12 @@
     $$('[data-language-link]').forEach(link=>{const url=new URL(link.href);url.search=location.search;url.hash=location.hash;link.href=url.href;});
   }
   syncLanguageLinks();
-  const storage = {
-    get(key, fallback) {try {return JSON.parse(localStorage.getItem(`aarogya:${key}`)) ?? fallback;} catch {return fallback;}},
-    set(key,value) {try {localStorage.setItem(`aarogya:${key}`,JSON.stringify(value));return true;} catch {return false;}}
-  };
-  let saved = storage.get('saved',[]);
-  if(!Array.isArray(saved)) saved=[];
   let toastTimer;
   function toast(message) {const el=$('#toast');if(!el)return;el.textContent=message;el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),3500);}
-  function syncSaved() {$$('[data-save]').forEach(button=>button.setAttribute('aria-pressed',String(saved.includes(button.dataset.save))));}
-  syncSaved();
-  $$('[data-save]').forEach(button=>button.addEventListener('click',()=>{
-    const slug=button.dataset.save;
-    const removing=saved.includes(slug);
-    saved=removing?saved.filter(s=>s!==slug):[...saved,slug];
-    const persisted=storage.set('saved',saved);
-    syncSaved();
-    filterIssues();
-    toast(persisted?(removing?t('దాచుకున్న సంచికల నుంచి తొలగించబడింది.'):t('ఈ పరికరంలో దాచుకున్న సంచికలకు జోడించబడింది.')):t('ఈ సెషన్‌లో దాచబడింది. బ్రౌజర్ స్టోరేజ్ అందుబాటులో లేదు.'));
-  }));
-  let activeFilter='all';
-  function filterIssues() {
-    const cards=$$('[data-issue]');
-    if(!cards.length)return;
-    let count=0;
-    for(const card of cards) {
-      const visible=activeFilter!=='saved'||saved.includes(card.dataset.issue);
-      card.hidden=!visible;
-      if(visible)count++;
-    }
-    $('#empty-state').hidden=count!==0;
-    $('.next-issue').hidden=activeFilter!=='all';
-    $('#results-status').textContent=`${count} ${t('సంచికలు కనిపిస్తున్నాయి.')}`;
-  }
-  $$('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
-    activeFilter=button.dataset.filter;
-    $$('[data-filter]').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button));});
-    filterIssues();
-  }));
-  $('#reset-filters')?.addEventListener('click',()=>{const all=$('[data-filter="all"]');all.click();all.focus();});
   $('#issue-sort')?.addEventListener('change',event=>{
     const direction=event.target.value==='oldest'?1:-1;
-    $$('[data-issue]').sort((a,b)=>direction*a.dataset.date.localeCompare(b.dataset.date)).forEach(card=>$('.book-grid').insertBefore(card,$('.next-issue')));
+    $$('[data-issue]').sort((a,b)=>direction*a.dataset.date.localeCompare(b.dataset.date)).forEach(card=>$('.book-grid').append(card));
   });
-  filterIssues();
 
   const reader=$('[data-reader]');
   if(!reader)return;
@@ -81,19 +43,13 @@
     $('#next-page').disabled=current===total;
     $('[data-prev]').disabled=current===1;
     $('[data-next]').disabled=current===total;
-    storage.set(`page:${slug}`,current);
     if(writeHistory) {const url=new URL(location.href);url.searchParams.set('page',String(current));history.replaceState(null,'',url);}
     syncLanguageLinks();
     viewport.scrollLeft=0;
     if(scroll)shell.scrollIntoView({block:'start',behavior:'instant'});
   }
   const query=new URLSearchParams(location.search);
-  const stored=Number(storage.get(`page:${slug}`,1));
-  if(query.has('page')) showPage(Number(query.get('page')));
-  else {
-    showPage(stored,{writeHistory:false});
-    if(current>1){$('#resume-note').hidden=false;$('#resume-note').textContent=`${t('మీరు ఆపిన పేజీ')} ${current} ${t('నుంచి కొనసాగిస్తున్నారు.')}`.trim();}
-  }
+  showPage(query.has('page')?Number(query.get('page')):1,{writeHistory:query.has('page')});
   $('#page-select').addEventListener('change',e=>showPage(Number(e.target.value),{scroll:true}));
   $('#previous-page').addEventListener('click',()=>showPage(current-1,{scroll:true}));
   $('#next-page').addEventListener('click',()=>showPage(current+1,{scroll:true}));
@@ -111,10 +67,10 @@
     $('#zoom-toggle').setAttribute('aria-label',zoomed?t('సాధారణ పరిమాణం'):t('పేజీ పెద్దగా చూడండి'));
     $('#zoom-toggle').textContent=zoomed?'Fit page':'Zoom +';
   });
-  let dark=storage.get('reader-dark',false)===true;
+  let dark=false;
   function syncTheme(){shell.classList.toggle('dark',dark);$('#reader-theme').setAttribute('aria-pressed',String(dark));$('#reader-theme').setAttribute('aria-label',dark?t('వెలుతురు నేపథ్యం'):t('చీకటి నేపథ్యం'));}
   syncTheme();
-  $('#reader-theme').addEventListener('click',()=>{dark=!dark;storage.set('reader-dark',dark);syncTheme();});
+  $('#reader-theme').addEventListener('click',()=>{dark=!dark;syncTheme();});
   if(!document.fullscreenEnabled)$('#fullscreen').hidden=true;
   $('#fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await shell.requestFullscreen();}catch{toast(t('ఈ బ్రౌజర్‌లో పూర్తి తెర అందుబాటులో లేదు.'));}});
   document.addEventListener('fullscreenchange',()=>$('#fullscreen').setAttribute('aria-label',document.fullscreenElement?t('పూర్తి తెర నుంచి బయటకు'):t('పూర్తి తెరలో చూడండి')));

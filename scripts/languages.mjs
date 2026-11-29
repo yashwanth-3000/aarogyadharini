@@ -1,5 +1,6 @@
 // Build both interface languages from the same publication templates.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { seoTags } from './seo.mjs';
 
 const phrases = {
   'మీ ఆరోగ్య నేస్తం.': 'Your health companion.',
@@ -138,8 +139,11 @@ const phrases = {
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const regexEscape = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-export async function addLanguages(site, issues) {
+export async function addLanguages(site, issues, copy) {
   const dictionary = { ...phrases, [site.title]: 'Aarogyadarshini', [site.author]: site.authorEnglish, [site.description]: 'Aarogyadarshini Telugu health fortnightly. Read free issues and download original PDFs.' };
+  for (const value of Object.values(copy)) dictionary[value.te]=value.en;
+  dictionary['యూట్యూబ్']='YouTube';
+  dictionary['ప్రశ్నలు']='Reader questions';
   for (const issue of issues) {
     for (const key of ['title', 'description', 'tag']) {
       if (!issue[`${key}English`]) throw new Error(`Missing ${key}English: ${issue.slug}`);
@@ -156,7 +160,9 @@ export async function addLanguages(site, issues) {
   const translate = html => html.replace(matcher, match => encoded[match]);
   const pages = ['/', ...issues.map(issue=>`/issues/${issue.slug}/`), '/404.html'];
   const originals = await Promise.all(pages.map(path=>readFile(`dist${path.endsWith('/')?path+'index.html':path}`,'utf8')));
-  const originalFeed = await readFile('dist/feed.xml','utf8');
+  const script=await readFile('public/assets/app.js','utf8');
+  const clientKeys=[...new Set([...script.matchAll(/\bt\('([^']*)'\)/g)].map(match=>match[1]))];
+  const clientCopy=Object.fromEntries(clientKeys.map(key=>[key,dictionary[key] || key]));
 
   for (const locale of ['en','te']) {
     const prefix = locale === 'te' ? '/te' : '';
@@ -170,22 +176,23 @@ export async function addLanguages(site, issues) {
       html = html.replace('<html lang="te">',`<html lang="${locale}">`);
       // Localize page navigation; PDF files and images remain shared and untouched.
       html = html.replace(/href="(\/[^"#?]*)([^\"]*)"/g, (match,target,suffix) => {
-        if (target === '/' || target === '/feed.xml' || /^\/issues\/\d{4}-\d{2}-\d{2}\/$/.test(target)) return `href="${prefix}${target}${suffix}"`;
+        if (target === '/' || /^\/issues\/\d{4}-\d{2}-\d{2}\/$/.test(target)) return `href="${prefix}${target}${suffix}"`;
         return match;
       });
       const pagePath = path === '/404.html' ? '/' : path;
       const switcher = `<div class="language-switch" role="group" aria-label="${locale==='en'?'Website language':'వెబ్‌సైట్ భాష'}"><a href="${pagePath}" lang="en" hreflang="en" data-language-link ${locale==='en'?'aria-current="page"':''}>EN</a><a href="/te${pagePath}" lang="te" hreflang="te" data-language-link ${locale==='te'?'aria-current="page"':''}>తెలుగు</a></div>`;
       html = html.replace('</header>',switcher+'</header>');
-      html = html.replace('</body>',`<script type="application/json" id="language-copy">${JSON.stringify(locale==='en'?dictionary:{}).replace(/</g,'\\u003c')}</script></body>`);
-      if(site.url) {
+      html = html.replace('</body>',`<script type="application/json" id="language-copy">${JSON.stringify(locale==='en'?clientCopy:{}).replace(/</g,'\\u003c')}</script></body>`);
+      if(path==='/404.html') html=html.replace(/<link rel="canonical"[^>]*>/,'');
+      if(site.url && path!=='/404.html') {
         html=html.replace(/<link rel="canonical"[^>]*>/,`<link rel="canonical" href="${escape(site.url+prefix+pagePath)}"><link rel="alternate" hreflang="en" href="${escape(site.url+pagePath)}"><link rel="alternate" hreflang="te" href="${escape(site.url+'/te'+pagePath)}">`);
       }
+      html=html.replace('</head>',seoTags(site,issues,copy,locale,path)+'</head>');
       const output=`dist${prefix}${path.endsWith('/')?path+'index.html':path}`;
       await mkdir(output.slice(0,output.lastIndexOf('/')),{recursive:true});
       await writeFile(output,html);
     }
-    const feed = (locale==='en'?translate(originalFeed):originalFeed).replace('<language>te</language>',`<language>${locale}</language>`).replace(/<link>([^<]*)<\/link>/g, (_,url)=>`<link>${url===site.url?site.url+prefix+'/':url.replace(`${site.url}/`,`${site.url}${prefix}/`)}</link>`);
-    await writeFile(`dist${prefix}/feed.xml`,feed);
+
   }
   if(site.url) await writeFile('dist/sitemap.xml',`<?xml version="1.0" encoding="utf-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['','/te'].flatMap(prefix=>pages.filter(path=>path!=='/404.html').map(path=>`<url><loc>${escape(site.url+prefix+path)}</loc></url>`)).join('')}</urlset>`);
 }

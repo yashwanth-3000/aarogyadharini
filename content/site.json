@@ -5,5 +5,22 @@
   "authorEnglish": "Dr. Pavushetty Sreedhar",
   "description": "ఆరోగ్యదర్శిని తెలుగు పక్షపత్రిక. తాజా సంచికలు ఉచితంగా చదవండి, PDF డౌన్‌లోడ్ చేసుకోండి.",
   "url": "",
-  "demo": false
+  "demo": false,
+  "retentionMonths": 6,
+  "youtube": [
+    {
+      "name": "Aarogyadarshini",
+      "presenter": "Dr. P. Sreedhar",
+      "url": "https://www.youtube.com/@aarogyadarshini",
+      "videosUrl": "https://www.youtube.com/@aarogyadarshini/videos",
+      "entity": "publisher"
+    },
+    {
+      "name": "Dr. Pavushetty Sreedhar",
+      "presenter": "Dr. P. Sreedhar",
+      "url": "https://www.youtube.com/@DrPavushettySreedhar",
+      "videosUrl": "https://www.youtube.com/@DrPavushettySreedhar/videos",
+      "entity": "editor"
+    }
+  ]
 }
