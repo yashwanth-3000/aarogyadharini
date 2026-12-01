@@ -18,7 +18,7 @@ After deployment, verify the live HTTP status, cache/security headers, robots fi
 ## Editorial sources
 
 - Publisher background: [Aarogyadarshini’s existing website](https://arogyadarshini.com/).
-- Name, editor, Telugu fortnightly registration and 2015 registration date: [Press Registrar General of India publication listing](https://prgi.gov.in/index.php/hi/our-services/registration-title-details?page=98).
+- Name, editor, Telugu fortnightly registration and 2015 registration date: [Press Registrar General of India publication listing](https://prgi.gov.in/registration-title-details-data/0b90c00c-e74b-11ee-ab0e-00155d022d0b).
 - Channel URLs: explicitly supplied by the publisher in this conversation. YouTube’s returned public page confirmed the Dr. Pavushetty Sreedhar channel title; the web fetch did not expose the full video lists. No video counts or recent-upload claims were added.
 
 Implementation references: [Google localized page guidance](https://developers.google.com/search/docs/specialty/international/localized-versions), [Google canonical guidance](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls), [MDN relational selectors](https://developer.mozilla.org/en-US/docs/Web/CSS/:has).

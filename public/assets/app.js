@@ -8,9 +8,89 @@
     $$('[data-language-link]').forEach(link=>{const url=new URL(link.href);url.search=location.search;url.hash=location.hash;link.href=url.href;});
   }
   syncLanguageLinks();
+  window.addEventListener('hashchange', syncLanguageLinks);
+
+  const books = $('[data-books]');
+  if (books) {
+    const choices = [...books.querySelectorAll('.book-choice')];
+    const frame = books.querySelector('.book-window');
+    const strip = frame.querySelector('.book-strip');
+    const previous = books.querySelector('[data-book-prev]');
+    const next = books.querySelector('[data-book-next]');
+    const title = books.querySelector('[data-book-title]');
+    const date = books.querySelector('[data-book-date]');
+    const view = books.querySelector('[data-book-view]');
+    const download = books.querySelector('[data-book-download]');
+    const size = books.querySelector('[data-book-size]');
+    const count = books.querySelector('[data-book-count]');
+    let selected = 0;
+
+    function positionBooks() {
+      const book = choices[selected];
+      const centered = (frame.clientWidth - book.offsetWidth) / 2 - book.offsetLeft;
+      const inset = parseFloat(getComputedStyle(frame).getPropertyValue('--shelf-inset'));
+      let offset = centered;
+      if (Number.isFinite(inset)) {
+        const available = frame.clientWidth - strip.offsetWidth;
+        offset = available >= 0 ? available / 2 : Math.max(available - inset, Math.min(inset, centered));
+      }
+      strip.style.transform = `translateX(${offset}px)`;
+    }
+
+    function selectBook(index) {
+      const target = Math.max(0, Math.min(choices.length - 1, index));
+      if (target === selected) return;
+      const previousBook = choices[selected];
+      previousBook.setAttribute('aria-pressed', 'false');
+      previousBook.tabIndex = -1;
+      selected = target;
+      const book = choices[selected];
+      book.setAttribute('aria-pressed', 'true');
+      book.tabIndex = 0;
+      title.textContent = book.dataset.title;
+      title.href = book.dataset.bookReader;
+      date.textContent = book.dataset.date;
+      date.dateTime = book.dataset.published;
+      view.href = download.href = book.dataset.pdf;
+      download.download = `aarogyadarshini-${book.dataset.published}.pdf`;
+      size.textContent = ` · ${book.dataset.size}`;
+      count.textContent = `${selected + 1} / ${choices.length}`;
+      previous.disabled = selected === 0;
+      next.disabled = selected === choices.length - 1;
+      positionBooks();
+    }
+
+    choices.forEach((book, index) => book.addEventListener('click', () => selectBook(index)));
+    previous.addEventListener('click', () => selectBook(selected - 1));
+    next.addEventListener('click', () => selectBook(selected + 1));
+    books.addEventListener('keydown', event => {
+      const targets = {ArrowLeft: selected - 1, ArrowRight: selected + 1, Home: 0, End: choices.length - 1};
+      if (!Object.hasOwn(targets, event.key)) return;
+      event.preventDefault();
+      selectBook(targets[event.key]);
+      choices[selected].focus({preventScroll: true});
+    });
+    let swipeStart;
+    frame.addEventListener('touchstart', event => {
+      swipeStart = event.touches.length === 1 ? event.touches[0] : null;
+    }, {passive: true});
+    frame.addEventListener('touchend', event => {
+      const start = swipeStart;
+      swipeStart = null;
+      if (!start || event.touches.length) return;
+      const {clientX, clientY} = event.changedTouches[0];
+      const dx = clientX - start.clientX;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(clientY - start.clientY)) {
+        selectBook(selected + (dx < 0 ? 1 : -1));
+      }
+    }, {passive: true});
+    frame.addEventListener('touchcancel', () => { swipeStart = null; });
+    positionBooks();
+    new ResizeObserver(positionBooks).observe(frame);
+  }
+
   let toastTimer;
   function toast(message) {const el=$('#toast');if(!el)return;el.textContent=message;el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),3500);}
-
 
   const reader=$('[data-reader]');
   if(!reader)return;

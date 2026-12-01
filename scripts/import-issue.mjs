@@ -4,6 +4,7 @@ import { mkdir, mkdtemp, readdir, rm, copyFile, writeFile, readFile } from 'node
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { prepareCover } from './cover.mjs';
 
 const [input, slug] = process.argv.slice(2);
 if (!input || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug || '')) throw new Error('Usage: node scripts/import-issue.mjs /absolute/path/to/issue.pdf issue-slug');
@@ -24,9 +25,9 @@ try {
   const images=(await readdir(temp)).filter(f=>f.endsWith('.jpg')).sort();
   for(let i=0;i<images.length;i++) {
     run('cwebp',['-quiet','-q','83',join(temp,images[i]),'-o',`${out}/pages/${i+1}.webp`]);
-    if(i===0) run('cwebp',['-quiet','-q','82','-resize','460','0',join(temp,images[i]),'-o',`${out}/cover.webp`]);
   }
-  await writeFile(`${out}/source.json`,JSON.stringify({pages,preparation:'pdftoppm scale-to 2000, cwebp quality 83; original PDF unchanged'},null,2)+'\n');
+  const coverDimensions=await prepareCover(run,input,join(temp,'cover'),`${out}/cover.webp`);
+  await writeFile(`${out}/source.json`,JSON.stringify({pages,...coverDimensions,preparation:'pdftoppm scale-to 2000 for pages; trimmed cover encoded at width 900; original PDF unchanged'},null,2)+'\n');
   const bytes=await readFile(`${out}/original.pdf`);
   const sourcePath=`/issues/${slug}/original.pdf`;
   const sources=JSON.parse(await readFile('content/sources.json','utf8').catch(()=>'[]')).filter(s=>s.path!==sourcePath);

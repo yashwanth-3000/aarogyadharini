@@ -11,15 +11,6 @@
       "bytes": 65056
     },
     {
-      "path": "/assets/youtube-publication-avatar.webp",
-      "source": "https://yt3.googleusercontent.com/6Vmpi4JGaj_GtxCGH4WNItLJ897FIZXLFNmWkeetbuUfs_6RthIdUkOr0jmLlFbxiLSlNg6T6js=s900-c-k-c0x00ffffff-no-rj",
-      "channel": "https://www.youtube.com/@aarogyadarshini",
-      "sha256": "174fcb1626ea51b197a6172ecfb955c7ed07e527034c53aa4ae244ac3a878abd",
-      "width": 96,
-      "height": 96,
-      "bytes": 1834
-    },
-    {
       "path": "/assets/youtube-editor-preview.webp",
       "source": "https://i.ytimg.com/vi/AM9WsHHGOfU/hq720.jpg?sqp=-oaymwEbCNAFEJQDSFryq4qpAw0IARUAAIhCGAG4AvMY&rs=AOn4CLDEMTMhACAenKZfkw2QMTfSfrFThQ",
       "channel": "https://www.youtube.com/@DrPavushettySreedhar",
@@ -29,13 +20,22 @@
       "bytes": 88314
     },
     {
-      "path": "/assets/youtube-editor-avatar.webp",
+      "path": "/assets/youtube-knee-clicking.webp",
+      "source": "https://i.ytimg.com/vi/EJASN8KRP28/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCTW0tKolPuFXT45yoH0SopvF-wCg",
+      "channel": "https://www.youtube.com/@aarogyadarshini",
+      "sha256": "8204ed9989187f53b0c79d4dce68b6f9f49d4ba8871f7e9b2c311d6a027dc895",
+      "width": 720,
+      "height": 404,
+      "bytes": 81868
+    },
+    {
+      "path": "/assets/editor-portrait.webp",
       "source": "https://yt3.googleusercontent.com/ytc/AIdro_nlPvI4QEtAD0lfor4RvNjU_rZxm2FKqZ_h-jQuQMW2vz_-=s900-c-k-c0x00ffffff-no-rj",
       "channel": "https://www.youtube.com/@DrPavushettySreedhar",
-      "sha256": "7e548011def6e32a5273c155fccaa0abd3d8d8067bf1d1fc32ef272fcc0c962b",
-      "width": 96,
-      "height": 96,
-      "bytes": 1854
+      "sha256": "ad53d72f4b2a31bbcd8829dfc730ceb530b1c88181ee3250c6cf038313f2e14e",
+      "width": 576,
+      "height": 720,
+      "bytes": 62282
     }
   ]
 }

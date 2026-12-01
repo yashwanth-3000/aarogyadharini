@@ -1,17 +1,18 @@
-# Issue catalogue
+# Issue covers
 
-The catalogue layout began from [Product Listing Card by shadcnstore](https://21st.dev/@shadcnstore/components/product-card-1), demo 28227, retrieved through 21st.dev MCP. The clarified screenshot supplied by the user shows a full collection grid. The implementation now displays all ten PDFs in ordinary rows: five columns on desktop, three on tablets and two on phones, with compact centered titles/dates and native View PDF / Download links. There is no carousel, pagination or show-more step. Product data, prices, ratings, shopping actions, React/shadcn dependencies and hover shadows are not used. Sorting, badges, extra metadata and filled/outlined buttons remain removed for a quiet presentation.
+The homepage uses the five-cover fan above a moving book carousel and a grid of earlier covers with five covers per row with the final row centered on desktop, three on tablet and two on mobile. The cover assets are 900px-wide WebPs rendered from page one of each original PDF with blank print margins trimmed. The full-bleed 1 August 2026 cover has no print margins to trim.
 
-# YouTube section
+# Editor portrait and YouTube
 
-The layout was researched through the connected 21st.dev MCP tools and adapted from [Video Thumbnail Player by ravikatiyar162](https://21st.dev/@ravikatiyar162/components/video-thumbnail-player), demo 4586. Its thumbnail, play affordance and video caption composition informed the section. The implementation uses native HTML/CSS links to YouTube rather than the component's React modal, iframe, Lucide or shadcn runtime. Existing typography and palette are retained.
+The editor portrait is a 4:5 crop from the official [Dr. Pavushetty Sreedhar YouTube channel](https://www.youtube.com/@DrPavushettySreedhar) profile photo. The homepage displays it in monochrome. The publication contact is the magazine email printed in the 16–30 November 2026 issue.
 
-Both supplied channels were read on 29 November 2026 to verify their identities and select one real video from each:
+The curated video links and durations come from the publisher’s two channels:
 
-- [Aarogyadarshini](https://www.youtube.com/@aarogyadarshini/videos): [nasal polyps video](https://www.youtube.com/watch?v=_wwZXsRMQeQ), 3:38.
-- [Dr. Pavushetty Sreedhar](https://www.youtube.com/@DrPavushettySreedhar/videos): [scalp itching video](https://www.youtube.com/watch?v=AM9WsHHGOfU), 4:21.
+- Aarogyadarshini, [Understanding nasal polyps](https://www.youtube.com/watch?v=_wwZXsRMQeQ), 3:38.
+- Aarogyadarshini, [Why knees click](https://www.youtube.com/watch?v=EJASN8KRP28), 8:35.
+- Dr. P. Sreedhar, [Scalp itching and dandruff](https://www.youtube.com/watch?v=AM9WsHHGOfU), 4:21.
 
-Display titles are short English/Telugu topic labels; original source titles remain in `content/site.json`. The selected videos are curated entries, not a live latest-video feed. Local WebP thumbnails and avatars total 157,058 bytes and load lazily. There are no YouTube requests, embeds, autoplay or API calls until a visitor opens a link. Asset sources, dimensions and hashes are recorded in `content/youtube-sources.json`. Refresh those entries when changing the selected videos.
+The original video titles are recorded in `content/site.json`. The local thumbnail and portrait receipts are recorded in `content/youtube-sources.json`.
 
 # Additional issues
 

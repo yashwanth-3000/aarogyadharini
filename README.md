@@ -1,8 +1,8 @@
 # ఆరోగ్యదర్శిని · Aarogyadarshini
 
-A free digital library for the Aarogyadarshini Telugu health fortnightly, edited and published by Dr. Pavushetty Sreedhar. English is the default website language, with Telugu at `/te/`. PDFs remain in their original Telugu. The supplied publication emblem is a clean outline SVG.
+A free digital library for the Aarogyadarshini Telugu health fortnightly, edited and published by Dr. Pavushetty Sreedhar. English is the default at `/`, with Telugu at `/te/`. Existing English links under `/en/` still work. PDFs remain in their original Telugu.
 
-The earlier centered five-card hero is restored: two real issue covers and three article-page previews, with the latest cover in the center. All preview cards open their original PDF; article previews request the matching PDF page. A small **View PDF** label appears on hover/focus and stays visible on touch screens. The catalogue has aligned **View PDF** and **Download PDF** buttons. There are no saved-issue controls, account forms, reading-history storage, article-preview section or RSS links.
+The five covers in the hero open their original PDFs. The library starts with a moving book carousel that opens on the latest issue and includes links to view and download the selected PDF. Earlier covers appear in a responsive grid that shows every edition within the archive window. Each reader has its own PDF download.
 
 ## Run
 
@@ -27,11 +27,11 @@ Only issues published within the previous **six calendar months**, through the b
 
 Rebuild and deploy when publishing a new issue so the public window advances. An already-deployed static site cannot remove old files without another deployment. `BUILD_DATE=YYYY-MM-DD` supports reproducible retention checks.
 
-The original PDFs are fetched only after a visitor chooses a PDF link. The optional image reader still requests one selected page at a time and supports page links, zoom, a temporary background setting, sharing and fullscreen where available. It does not store bookmarks, preferences or reading position.
+The original PDFs are fetched only after a visitor chooses a PDF link. The image reader requests one selected page at a time and supports page links, zoom, a temporary background setting, sharing and fullscreen where available. It does not store bookmarks, preferences or reading position.
 
 ## About, YouTube and search visibility
 
-The homepage explains the publication, editor, free access, language options and retention policy. Its reader FAQ is visible HTML. The YouTube section links both channels supplied by the publisher, without embedded players, remote thumbnails or automatic video/API requests.
+The homepage explains the publication, editor, free access, language options and retention policy. Its reader FAQ is visible HTML. The YouTube section links three selected videos and both publisher-supplied channels. It uses local thumbnails.
 
 Production builds add localized titles/descriptions, canonical and reciprocal language links, Open Graph/social metadata, JSON-LD for the publication/editor/issues/FAQ and a sitemap. See [SEO notes](docs/seo.md). Set `SITE_URL` to the final HTTPS origin without a trailing slash. Without it, previews intentionally remain `noindex`.
 

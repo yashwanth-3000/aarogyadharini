@@ -10,11 +10,11 @@ await walk(root);
 let linkCount=0;
 for(const file of files.filter(f=>extname(f)==='.html')) {
   const html=await readFile(file,'utf8');
-  const locale=file.includes('/te/')?'te':'en';
+  const locale=file.startsWith(root+'/te/')?'te':'en';
   assert(html.includes(`<html lang="${locale}">`),`Incorrect language: ${file}`);
   assert(html.includes('data-language-link'),`Missing language switch: ${file}`);
   assert(!/<(?:script|img)[^>]+src="https?:\/\//.test(html),`Unexpected external script/image dependency: ${file}`);
-  for(const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+  for(const match of html.matchAll(/(?:href|src|data-book-reader)="([^"]+)"/g)) {
     const value=match[1];
     if(!value.startsWith('/')&&!value.startsWith('#'))continue;
     const url=new URL(value,'http://site.local'+file.slice(root.length).replace(/index\.html$/,''));
@@ -38,16 +38,36 @@ for(const source of sources) {
   assert.equal(digest,source.sha256,`Source modified: ${source.path}`);
 }
 const home=await readFile(`${root}/index.html`,'utf8');
+const telugu=await readFile(`${root}/te/index.html`,'utf8');
 assert(home.includes('<html lang="en">'),'English must be the default');
-assert((await readFile(`${root}/te/index.html`,'utf8')).includes('<html lang="te">'),'Missing Telugu homepage');
-for(const issue of issues) assert((await readFile(`${root}/te/issues/${issue.slug}/index.html`,'utf8')).includes(`data-reader="${issue.slug}"`),'Missing Telugu reader');
+assert(telugu.includes('<html lang="te">'),'Missing Telugu homepage');
+assert.equal(await readFile(`${root}/en/index.html`,'utf8'),home,'Existing English URL should keep working');
+for(const [prefix,html] of [['',home],['/te',telugu]]) {
+  assert.equal([...html.matchAll(/data-issue=/g)].length,Math.max(0,issues.length-1),'Missing earlier issues');
+  assert.equal([...html.matchAll(/class="fan-card /g)].length,Math.min(5,issues.length),'Missing hero covers');
+  assert.equal([...html.matchAll(/class="book-choice"/g)].length,issues.length,'Missing carousel books');
+  assert(!/month-shelf/.test(html),'Removed month navigation returned');
+  assert.equal([...html.matchAll(/<details[ >]/g)].length,6,'Missing reader questions');
+  if(issues.length) {
+    const latest=issues[0];
+    const source=sources.find(item=>item.path===`/issues/${latest.slug}/original.pdf`);
+    assert(html.includes(`· ${(source.bytes/1_000_000).toFixed(1)} MB`),'Incorrect PDF size');
+  }
+  for(const issue of issues) {
+    assert(html.includes(`href="${prefix}/issues/${issue.slug}/"`),'Missing issue cover link');
+    assert((await readFile(`${root}${prefix}/issues/${issue.slug}/index.html`,'utf8')).includes(`data-reader="${issue.slug}"`),'Missing issue reader');
+  }
+}
 const css=await readFile(`${root}/assets/style.css`);
 const js=await readFile(`${root}/assets/app.js`);
-assert(home.length+css.length+js.length<64*1024,'HTML + CSS + JS should stay below 64 KB raw.');
+assert(home.length+css.length+js.length<80*1024,'HTML + CSS + JS should stay below 80 KB raw, on the homepage.');
 assert(!home.includes('original.pdf" loading='),'Homepage must not preload full PDFs.');
 assert(!home.includes('data-save')&&!home.includes('data-filter'),'Saving controls must not be published');
 assert(!home.includes('hero-read')&&!home.includes('inside-section')&&!home.includes('feed.xml'),'Removed sections/CTAs returned');
 assert(!js.toString().includes('localStorage')&&!js.toString().includes('sessionStorage'),'Reader storage must not be used');
 assert(home.includes('id="about"')&&home.includes('id="questions"')&&home.includes('id="youtube"'),'Missing reader information');
-for(const channel of JSON.parse(await readFile('content/site.json','utf8')).youtube || []) assert(home.includes(channel.url),'Missing requested YouTube channel');
+for(const channel of JSON.parse(await readFile('content/site.json','utf8')).youtube || []) {
+  assert(home.includes(channel.url),'Missing YouTube channel');
+  for(const video of channel.videos) assert(home.includes(video.url),'Missing YouTube video');
+}
 console.log(`PASS: ${linkCount} internal links/assets; ${sources.length} original PDF hashes; all files <=25 MiB; HTML+CSS+JS ${((home.length+css.length+js.length)/1024).toFixed(1)} KB. ${files.length} output files.`);

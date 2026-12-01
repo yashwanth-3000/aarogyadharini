@@ -10,37 +10,55 @@
   "youtube": [
     {
       "name": "Aarogyadarshini",
-      "presenter": "Dr. P. Sreedhar",
       "url": "https://www.youtube.com/@aarogyadarshini",
-      "videosUrl": "https://www.youtube.com/@aarogyadarshini/videos",
       "entity": "publisher",
-      "avatar": "/assets/youtube-publication-avatar.webp",
-      "handle": "@aarogyadarshini",
-      "featuredVideo": {
-        "url": "https://www.youtube.com/watch?v=_wwZXsRMQeQ",
-        "title": "ముక్కులో పాలిప్స్ గురించి",
-        "titleEnglish": "Understanding nasal polyps",
-        "sourceTitle": "NASAL POLYPS? ముక్కులో పాలిప్స్ తగ్గేది ఎలా? | Causes, Symptoms & Treatment in Telugu",
-        "thumbnail": "/assets/youtube-publication-preview.webp",
-        "duration": "3:38"
-      }
+      "nameTelugu": "ఆరోగ్యదర్శిని",
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=_wwZXsRMQeQ",
+          "title": "ముక్కులో పాలిప్స్ గురించి",
+          "titleEnglish": "Understanding nasal polyps",
+          "sourceTitle": "NASAL POLYPS? ముక్కులో పాలిప్స్ తగ్గేది ఎలా? | Causes, Symptoms & Treatment in Telugu",
+          "thumbnail": "/assets/youtube-publication-preview.webp",
+          "duration": "3:38",
+          "width": 720,
+          "height": 404
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=EJASN8KRP28",
+          "title": "మోకాళ్లలో శబ్దాలు",
+          "titleEnglish": "Why knees click",
+          "sourceTitle": "Knee Clicking Sounds | నడుస్తుంటే మోకాళ్లలో శబ్దాలు ఎందుకు వస్తాయి? | Dr. Pavushetty Sreedhar",
+          "thumbnail": "/assets/youtube-knee-clicking.webp",
+          "duration": "8:35",
+          "width": 720,
+          "height": 404
+        }
+      ]
     },
     {
-      "name": "Dr. Pavushetty Sreedhar",
-      "presenter": "Dr. P. Sreedhar",
+      "name": "Dr. P. Sreedhar",
       "url": "https://www.youtube.com/@DrPavushettySreedhar",
-      "videosUrl": "https://www.youtube.com/@DrPavushettySreedhar/videos",
       "entity": "editor",
-      "avatar": "/assets/youtube-editor-avatar.webp",
-      "handle": "@DrPavushettySreedhar",
-      "featuredVideo": {
-        "url": "https://www.youtube.com/watch?v=AM9WsHHGOfU",
-        "title": "తల దురద, చుండ్రు గురించి",
-        "titleEnglish": "Scalp itching and dandruff",
-        "sourceTitle": "Scalp Itching? తల దురద, చుండ్రు వదిలించుకోవడానికి హోమియో ",
-        "thumbnail": "/assets/youtube-editor-preview.webp",
-        "duration": "4:21"
-      }
+      "nameTelugu": "డా. పి. శ్రీధర్",
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=AM9WsHHGOfU",
+          "title": "తల దురద, చుండ్రు గురించి",
+          "titleEnglish": "Scalp itching and dandruff",
+          "sourceTitle": "Scalp Itching? తల దురద, చుండ్రు వదిలించుకోవడానికి హోమియో ",
+          "thumbnail": "/assets/youtube-editor-preview.webp",
+          "duration": "4:21",
+          "width": 720,
+          "height": 404
+        }
+      ]
     }
-  ]
+  ],
+  "founded": 2015,
+  "registration": {
+    "number": "RNI TELTEL/2015/61261",
+    "url": "https://prgi.gov.in/registration-title-details-data/0b90c00c-e74b-11ee-ab0e-00155d022d0b"
+  },
+  "contactEmail": "aarogyadarshini@gmail.com"
 }

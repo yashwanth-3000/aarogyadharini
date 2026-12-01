@@ -1,198 +1,210 @@
 {
   "pageTitle": {
-    "te": "ఆరోగ్యదర్శిని — ఉచిత తెలుగు ఆరోగ్య పత్రిక PDFలు",
-    "en": "Aarogyadarshini — Free Telugu Health Magazine PDFs"
+    "te": "ఆరోగ్యదర్శిని | తెలుగు ఆరోగ్య పక్షపత్రిక",
+    "en": "Aarogyadarshini | Telugu health fortnightly"
   },
   "pageDescription": {
     "te": "ఆరోగ్యదర్శిని గత ఆరు నెలల తెలుగు ఆరోగ్య సంచికలను ఉచితంగా చూడండి, అసలు PDFలను డౌన్‌లోడ్ చేసుకోండి. సంపాదకులు డా. పావుశెట్టి శ్రీధర్.",
     "en": "Browse the last six months of Aarogyadarshini, the Telugu health fortnightly by Dr. Pavushetty Sreedhar. View and download original magazine PDFs for free."
   },
-  "heroTitle": {
-    "te": "ఒక కొత్త పఠనం.",
-    "en": "A fresh read."
-  },
-  "heroDescription": {
-    "te": "ఆరోగ్యం, జీవనశైలి, సమాజం గురించి మన తెలుగులో. ప్రతి సంచికను ఉచితంగా చదవండి, దాచుకోండి.",
-    "en": "Explore health, wellbeing and everyday life in Telugu. Every issue is yours to read and keep, completely free."
-  },
-  "viewPdf": {
-    "te": "PDF చూడండి",
-    "en": "View PDF"
-  },
   "downloadPdf": {
     "te": "PDF డౌన్‌లోడ్",
     "en": "Download PDF"
   },
-  "opensNewTab": {
-    "te": "కొత్త ట్యాబ్‌లో తెరుచుకుంటుంది",
-    "en": "opens in a new tab"
-  },
-  "sortBy": {
-    "te": "క్రమం",
-    "en": "Sort by"
-  },
-  "singleIssue": {
-    "te": "అందుబాటులో ఉన్న సంచిక",
-    "en": "issue"
-  },
-  "heroLabel": {
-    "te": "ఆరోగ్యదర్శిని సంచికల PDFలు",
-    "en": "Aarogyadarshini magazine PDFs"
-  },
-  "libraryDescription": {
-    "te": "గత ఆరు నెలల అసలు PDFలు — పూర్తిగా ఉచితం.",
-    "en": "Free original PDFs from the past six months."
-  },
-  "issueCount": {
-    "te": "అందుబాటులో ఉన్న సంచికలు",
-    "en": "issues"
+  "earlierIssues": {
+    "te": "మునుపటి సంచికలు",
+    "en": "Earlier issues"
   },
   "noIssues": {
     "te": "ప్రస్తుతం కొత్త సంచికలు అందుబాటులో లేవు.",
     "en": "No recent issues are available yet."
   },
-  "aboutTitle": {
-    "te": "ఆరోగ్యదర్శిని గురించి",
-    "en": "About Aarogyadarshini"
-  },
-  "aboutIntro": {
-    "te": "ఆరోగ్యదర్శిని ఆరోగ్యం, జీవనశైలి, సామాజిక అంశాలను తెలుగు పాఠకులకు చేరువ చేసే పక్షపత్రిక. డా. పావుశెట్టి శ్రీధర్ సంపాదకత్వంలో వెలువడే ఈ పత్రిక తాజా సంచికలను ఈ డిజిటల్ గ్రంథాలయం ద్వారా అందరికీ ఉచితంగా అందిస్తున్నాం.",
-    "en": "Aarogyadarshini is a Telugu fortnightly bringing together health, everyday wellbeing and social life. Edited and published by Dr. Pavushetty Sreedhar, the magazine reaches readers through print and this free digital library."
-  },
-  "purposeTitle": {
-    "te": "తెలుగు పాఠకుల కోసం",
-    "en": "Made for Telugu readers"
-  },
-  "purposeBody": {
-    "te": "మన భాషలో చదివినప్పుడు విషయాలను అర్థం చేసుకోవడం, కుటుంబంతో పంచుకోవడం సులభం. ఆరోగ్యం, రోజువారీ అలవాట్లు, యోగా, సమాజం వంటి అంశాలపై వ్యాసాలను ఒకే సంచికలో అందించడం మా ఉద్దేశం. ప్రతి పక్షం వెలువడే సంచికతో కొత్త విషయాలను తెలుసుకునే అవకాశాన్ని పాఠకులకు అందిస్తున్నాం.",
-    "en": "Reading in a familiar language makes it easier to explore a subject and discuss it with family. Aarogyadarshini brings articles on health, everyday habits, yoga and society into one edition. Its fortnightly rhythm gives readers something new to return to, without needing to follow a daily feed."
-  },
-  "editorTitle": {
-    "te": "సంపాదకులు, ప్రచురణకర్త",
-    "en": "The editor and publication"
-  },
-  "editorBody": {
-    "te": "డా. పావుశెట్టి శ్రీధర్ ఈ పత్రిక సంపాదకులు, ప్రచురణకర్త. వరంగల్, తెలంగాణ నుంచి వెలువడే ఆరోగ్యదర్శిని 2015లో తెలుగు పక్షపత్రికగా నమోదు చేయబడింది. పత్రికలోని రచనలు, సంపాదకీయ కృషి, పాఠకులతో అనుబంధాన్ని డిజిటల్ రూపంలోనూ కొనసాగించడం ఈ వెబ్‌సైట్ లక్ష్యం.",
-    "en": "Dr. Pavushetty Sreedhar is the magazine’s editor and publisher. Published from Warangal, Telangana, Aarogyadarshini was registered as a Telugu fortnightly in 2015. This website carries that publication into a format readers can reach from a phone, tablet or computer."
-  },
-  "pdfTitle": {
-    "te": "అసలు సంచిక, పూర్తిగా",
-    "en": "The complete original edition"
-  },
-  "pdfBody": {
-    "te": "ముఖచిత్రం నుంచి చివరి పేజీ వరకు పత్రికను ప్రచురించిన రూపంలోనే PDFగా అందిస్తున్నాం. వ్యాసాలు, చిత్రాలు, సంపాదకీయాలు, ప్రకటనలు అసలు సంచికలో ఉన్నట్లుగానే కనిపిస్తాయి. పుస్తకం ముఖచిత్రంపై ఉన్న ధర ముద్రిత ప్రతికి వర్తించవచ్చు; ఇక్కడ అందించే డిజిటల్ సంచికలు పూర్తిగా ఉచితం.",
-    "en": "Each PDF preserves the edition as published, from the front cover to the final page. Articles, photographs, editorials and advertisements remain part of the original magazine. A printed cover may show a price for the physical edition; the digital copies offered here are completely free."
-  },
-  "archiveTitle": {
-    "te": "గత ఆరు నెలల సంచికలు",
-    "en": "A library of the latest six months"
-  },
-  "archiveBody": {
-    "te": "ఈ వెబ్‌సైట్‌లో గత ఆరు నెలల సంచికలను మాత్రమే అందుబాటులో ఉంచుతాం. కొత్త సంచికలు చేరే కొద్దీ ఆరు నెలల కాలపరిమితి దాటిన సంచికలు వెబ్‌సైట్ నుంచి తొలగుతాయి. ఒక సంచికను తరువాత చదవాలనుకుంటే, అది అందుబాటులో ఉన్నప్పుడే మీ పరికరంలో PDFను డౌన్‌లోడ్ చేసుకోవచ్చు.",
-    "en": "The public library keeps editions from the most recent six months. As new editions are published, issues outside that window leave the website. If you would like to keep an edition for later, download its PDF to your own device while it is available."
-  },
-  "accessTitle": {
-    "te": "ఉచితంగా, నేరుగా చదవండి",
-    "en": "Free access, without an account"
-  },
-  "accessBody": {
-    "te": "సంచికలను చూడటానికి లేదా డౌన్‌లోడ్ చేసుకోవటానికి నమోదు, చెల్లింపు, సభ్యత్వం అవసరం లేదు. మీ పేరు, ఈమెయిల్ లేదా ఆరోగ్య వివరాలను అడగం. వెబ్‌సైట్‌లో బుక్‌మార్క్‌లు, దాచుకున్న సంచికల ఖాతా లేదా పఠన చరిత్రను భద్రపరిచే సదుపాయం లేదు. మీకు కావలసిన PDFను నేరుగా తెరవవచ్చు.",
-    "en": "There is no registration, payment or membership step. The website does not ask for your name, email address or health details. There is no saved-issues account, bookmark collection or stored reading history. Open the edition you want, or keep your own downloaded copy."
-  },
-  "languageTitle": {
-    "te": "ఇంగ్లీష్ లేదా తెలుగు నావిగేషన్",
-    "en": "English or Telugu navigation"
-  },
-  "languageBody": {
-    "te": "వెబ్‌సైట్‌ను ఇంగ్లీష్ లేదా తెలుగు భాషలో ఉపయోగించవచ్చు. పైభాగంలోని భాష ఎంపికతో మెనూలు, వివరణలు మారతాయి. పత్రిక PDFలు మాత్రం అసలు ప్రచురణ భాష అయిన తెలుగులోనే ఉంటాయి; అవి స్వయంచాలకంగా అనువదించబడవు.",
-    "en": "You can use the website in English or Telugu. The language switch changes the navigation and descriptions. Magazine PDFs stay in their original Telugu; switching the website language does not automatically translate the publication."
-  },
-  "publicationRecord": {
-    "te": "ప్రచురణ నమోదు వివరాలు",
-    "en": "Publication registration"
-  },
-  "faqTitle": {
-    "te": "పాఠకుల ప్రశ్నలు",
-    "en": "Before you open an issue"
-  },
-  "faqIntro": {
-    "te": "డిజిటల్ సంచికల గురించి కొన్ని ఉపయోగకరమైన వివరాలు.",
-    "en": "A few useful details about the digital editions."
-  },
   "faqFreeQ": {
     "te": "ఈ సంచికలు పూర్తిగా ఉచితమా?",
     "en": "Are all the digital editions free?"
-  },
-  "faqFreeA": {
-    "te": "అవును. ఈ గ్రంథాలయంలోని PDFలను ఉచితంగా చూడవచ్చు, డౌన్‌లోడ్ చేసుకోవచ్చు. నమోదు లేదా సభ్యత్వం అవసరం లేదు.",
-    "en": "Yes. Every PDF in this library is free to view and download. No registration or subscription is required."
   },
   "faqScheduleQ": {
     "te": "కొత్త సంచిక ఎప్పుడు వస్తుంది?",
     "en": "How often is a new issue published?"
   },
-  "faqScheduleA": {
-    "te": "ఆరోగ్యదర్శిని పక్షపత్రిక. సాధారణంగా ప్రతి పదిహేను రోజులకు కొత్త సంచిక వెలువడుతుంది. కొత్త PDF అందిన తరువాత ఇక్కడ చేర్చబడుతుంది.",
-    "en": "Aarogyadarshini is a fortnightly magazine, normally published every fifteen days. New editions are added here when their PDFs are available."
-  },
   "faqArchiveQ": {
     "te": "పాత సంచికలు ఎంతకాలం ఉంటాయి?",
     "en": "How long are older issues available?"
-  },
-  "faqArchiveA": {
-    "te": "వెబ్‌సైట్‌లో గత ఆరు నెలల సంచికలు మాత్రమే ఉంటాయి. తరువాత కూడా చదవాలనుకుంటే, అందుబాటులో ఉన్నప్పుడే PDFను మీ పరికరంలో డౌన్‌లోడ్ చేసుకోండి.",
-    "en": "The website keeps the most recent six months of editions. Download a PDF to your device while it is available if you would like to read it later."
   },
   "faqLanguageQ": {
     "te": "ఇంగ్లీష్ ఎంచుకుంటే PDF కూడా మారుతుందా?",
     "en": "Does the language switch translate the PDF?"
   },
-  "faqLanguageA": {
-    "te": "లేదు. భాష ఎంపిక వెబ్‌సైట్ మెనూలు, వివరణలను మాత్రమే మారుస్తుంది. పత్రిక PDF తెలుగులోనే ఉంటుంది.",
-    "en": "No. The switch translates the website navigation and descriptions. The original magazine PDF remains in Telugu."
-  },
   "faqDownloadQ": {
     "te": "ఫోన్‌లో సంచికను ఎలా డౌన్‌లోడ్ చేసుకోవాలి?",
     "en": "How do I keep a PDF on my phone?"
-  },
-  "faqDownloadA": {
-    "te": "సంచిక క్రింద ఉన్న “PDF డౌన్‌లోడ్” బటన్‌ను ఎంచుకోండి. మీ బ్రౌజర్ PDFను తెరిస్తే, అందులోని డౌన్‌లోడ్ లేదా షేర్ ఎంపికతో మీ పరికరంలో భద్రపరచండి.",
-    "en": "Choose “Download PDF” beneath an issue. If your mobile browser opens the file instead, use its download or share menu to keep a copy on your device."
-  },
-  "videoTitle": {
-    "te": "ఆరోగ్యదర్శిని యూట్యూబ్‌లో",
-    "en": "Aarogyadarshini on YouTube"
-  },
-  "videoBody": {
-    "te": "డా. పి. శ్రీధర్‌తో తెలుగులో ఆరోగ్య సంభాషణలు. ఇక్కడ ఒక వీడియో చూడండి, లేదా రెండు ఛానళ్లలోని మరిన్ని వీడియోలను తెలుసుకోండి.",
-    "en": "Health conversations in Telugu with Dr. P. Sreedhar. Start with a video, or explore more from either channel."
-  },
-  "visitChannel": {
-    "te": "ఛానల్ చూడండి",
-    "en": "Visit channel"
-  },
-  "watchOnYoutube": {
-    "te": "యూట్యూబ్‌లో చూడండి",
-    "en": "Watch on YouTube"
-  },
-  "watchVideos": {
-    "te": "వీడియోలు చూడండి",
-    "en": "Browse the videos"
   },
   "youtubeNav": {
     "te": "యూట్యూబ్",
     "en": "YouTube"
   },
+  "aboutTitle": {
+    "te": "పత్రిక గురించి",
+    "en": "About the magazine"
+  },
+  "aboutIntro": {
+    "te": "ఆరోగ్యదర్శిని ఆరోగ్యం, రోజువారీ అలవాట్లు, యోగా, సమాజం గురించి తెలుగులో వ్యాసాలు ప్రచురిస్తుంది. పాఠకులు ఈ విషయాలను తమ భాషలో చదవడానికి డా. పావుశెట్టి శ్రీధర్ ఈ పక్షపత్రికను సంపాదించి ప్రచురిస్తున్నారు.",
+    "en": "Dr. Pavushetty Sreedhar edits and publishes Aarogyadarshini, a fortnightly magazine on health, everyday habits, yoga and society. The articles are written in Telugu so readers can learn about these topics in their own language."
+  },
+  "editorRole": {
+    "te": "సంపాదకులు, ప్రచురణకర్త",
+    "en": "Editor and publisher"
+  },
+  "founded": {
+    "te": "ప్రారంభం",
+    "en": "Founded"
+  },
+  "basedIn": {
+    "te": "ప్రచురణ స్థలం",
+    "en": "Based in"
+  },
+  "basedInValue": {
+    "te": "వరంగల్, తెలంగాణ",
+    "en": "Warangal, Telangana"
+  },
+  "published": {
+    "te": "ప్రచురణ",
+    "en": "Published"
+  },
+  "publishedValue": {
+    "te": "ప్రతి పక్షం",
+    "en": "Every fortnight"
+  },
+  "language": {
+    "te": "భాష",
+    "en": "Language"
+  },
+  "languageValue": {
+    "te": "తెలుగు",
+    "en": "Telugu"
+  },
+  "registration": {
+    "te": "నమోదు",
+    "en": "Registration"
+  },
+  "issuesNav": {
+    "te": "సంచికలు",
+    "en": "Issues"
+  },
+  "aboutNav": {
+    "te": "పత్రిక గురించి",
+    "en": "About"
+  },
   "faqNav": {
     "te": "ప్రశ్నలు",
-    "en": "Reader questions"
+    "en": "Questions"
   },
-  "heroTitleSecond": {
-    "te": "ప్రతి పక్షం.",
-    "en": "Every fifteen days."
+  "skipToContent": {
+    "te": "విషయానికి వెళ్లండి",
+    "en": "Skip to content"
+  },
+  "mainNavigation": {
+    "te": "ప్రధాన నావిగేషన్",
+    "en": "Main navigation"
+  },
+  "footerNavigation": {
+    "te": "పత్రిక విభాగాలు",
+    "en": "Magazine sections"
+  },
+  "issueLabel": {
+    "te": "సంచిక",
+    "en": "Issue"
+  },
+  "archivePeriod": {
+    "te": "గత ఆరు నెలలు",
+    "en": "Last six months"
+  },
+  "videoTitle": {
+    "te": "యూట్యూబ్‌లో",
+    "en": "On YouTube"
+  },
+  "videoChannels": {
+    "te": "ఛానళ్లు",
+    "en": "Channels"
+  },
+  "faqTitle": {
+    "te": "ప్రశ్నలు",
+    "en": "Questions"
+  },
+  "faqIntro": {
+    "te": "సంచికలు చదవడం, డౌన్‌లోడ్ చేసుకోవడం గురించి.",
+    "en": "About reading and downloading the digital editions."
+  },
+  "faqFreeA": {
+    "te": "అవును. అన్ని డిజిటల్ సంచికలను ఉచితంగా చదవవచ్చు, డౌన్‌లోడ్ చేసుకోవచ్చు. నమోదు అవసరం లేదు.",
+    "en": "Yes. Every digital edition is free to read and download. No sign-up is required."
+  },
+  "faqScheduleA": {
+    "te": "పత్రిక ప్రతి పక్షం వెలువడుతుంది. PDF సిద్ధమైనప్పుడు కొత్త సంచికను ఇక్కడ అందిస్తాం.",
+    "en": "The magazine comes out every fortnight. We add each issue when its PDF is available."
+  },
+  "faqArchiveA": {
+    "te": "గత ఆరు నెలల సంచికలు ఇక్కడ ఉంటాయి. తర్వాత చదవడానికి PDFను డౌన్‌లోడ్ చేసుకోవచ్చు.",
+    "en": "The website keeps the last six months of issues. Download a PDF to keep a copy."
+  },
+  "faqLanguageA": {
+    "te": "భాషను మార్చితే వెబ్‌సైట్‌లోని పాఠ్యం మారుతుంది. అసలు PDF తెలుగులోనే ఉంటుంది.",
+    "en": "The switch changes the website language. The original PDF stays in Telugu."
+  },
+  "faqDownloadA": {
+    "te": "సంచికను తెరిచి “PDF డౌన్‌లోడ్” ఎంచుకోండి. బ్రౌజర్‌లో PDF తెరుచుకుంటే, అక్కడి డౌన్‌లోడ్ ఎంపికను వాడండి.",
+    "en": "Open any issue and choose “Download PDF”. If your browser opens the file, use its download menu."
+  },
+  "faqMedicalQ": {
+    "te": "ఇది వైద్య సలహానా?",
+    "en": "Is this medical advice?"
+  },
+  "faqMedicalA": {
+    "te": "వ్యాసాలు అవగాహన కోసం. చికిత్స లేదా వ్యక్తిగత వైద్య సలహా కోసం వైద్యులను సంప్రదించండి.",
+    "en": "The articles are for education. Consult a doctor for treatment or personal medical advice."
+  },
+  "footerTagline": {
+    "te": "తెలుగు ఆరోగ్య పక్షపత్రిక",
+    "en": "Telugu health magazine, every fortnight"
+  },
+  "medicalDisclaimer": {
+    "te": "వ్యాసాలు సాధారణ సమాచారం కోసం మాత్రమే. వైద్య సలహాకు ఇవి ప్రత్యామ్నాయం కావు.",
+    "en": "Articles are for general information and are not a substitute for medical advice."
+  },
+  "heroTitle": {
+    "te": "ఆరోగ్యం, సమాజంపై తెలుగు పక్షపత్రిక",
+    "en": "A Telugu fortnightly on health and society"
+  },
+  "heroDescription": {
+    "te": "ఆరోగ్యదర్శినిలో ఆరోగ్య వ్యాసాలు, పాఠకుల ప్రశ్నలు, చిత్రాలతో కూడిన యోగా శీర్షికలు, సంస్కృతిపై కథనాలు ఉంటాయి. అందుబాటులో ఉన్న ప్రతి సంచికను ఉచితంగా చదవండి లేదా డౌన్‌లోడ్ చేసుకోండి.",
+    "en": "Aarogyadarshini publishes health features, reader questions, illustrated yoga columns, and articles on culture. Read or download each available issue free."
+  },
+  "heroLabel": {
+    "te": "ఆరోగ్యదర్శిని సంచికల PDFలు",
+    "en": "Aarogyadarshini magazine PDFs"
+  },
+  "viewPdf": {
+    "te": "PDF చూడండి",
+    "en": "View PDF"
+  },
+  "opensNewTab": {
+    "te": "కొత్త ట్యాబ్‌లో తెరుచుకుంటుంది",
+    "en": "opens in a new tab"
+  },
+  "previousIssue": {
+    "te": "మునుపటి సంచిక",
+    "en": "Previous issue"
+  },
+  "nextIssue": {
+    "te": "తరువాతి సంచిక",
+    "en": "Next issue"
   },
   "downloadShort": {
     "te": "డౌన్‌లోడ్",
     "en": "Download"
+  },
+  "browseIssues": {
+    "te": "సంచికలను చూడండి",
+    "en": "Browse issues"
   }
 }

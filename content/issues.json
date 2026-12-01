@@ -8,9 +8,9 @@
     "volume": 13,
     "issue": 1,
     "pages": 52,
-    "cover": "/assets/latest-cover.webp",
+    "cover": "/issues/2026-11-16/cover.webp",
     "tag": "వార్షికోత్సవ ప్రత్యేకం",
-    "description": "ఆరోగ్యదర్శిని 12వ వార్షికోత్సవ సంచిక. ఆరోగ్యం, సమాజం, జీవనశైలిపై వ్యాసాలు — తెలుగులో, అందరికీ ఉచితంగా.",
+    "description": "ఆరోగ్యం, జీవనశైలి, సమాజంపై తెలుగు వ్యాసాలతో ఆరోగ్యదర్శిని వార్షికోత్సవ సంచిక.",
     "topics": [
       {
         "title": "పార్శ్వపు తలనొప్పి",
@@ -39,7 +39,9 @@
     ],
     "titleEnglish": "The 12th anniversary issue",
     "tagEnglish": "Anniversary edition",
-    "descriptionEnglish": "A special edition marking 12 years of Aarogyadarshini, with articles on health, everyday wellbeing and society."
+    "descriptionEnglish": "This anniversary edition features Telugu articles on health, lifestyle and society.",
+    "coverWidth": 900,
+    "coverHeight": 1238
   },
   {
     "slug": "2026-11-01",
@@ -56,7 +58,9 @@
     "topics": [],
     "titleEnglish": "The Diwali issue",
     "tagEnglish": "Festival edition",
-    "descriptionEnglish": "The Diwali edition of Aarogyadarshini, bringing together Telugu articles on health, lifestyle and society."
+    "descriptionEnglish": "The Diwali edition of Aarogyadarshini, bringing together Telugu articles on health, lifestyle and society.",
+    "coverWidth": 900,
+    "coverHeight": 1238
   },
   {
     "slug": "2026-10-16",
@@ -73,7 +77,9 @@
     "tagEnglish": "Fortnightly edition",
     "description": "16–31 అక్టోబర్ 2026 ఆరోగ్యదర్శిని సంచిక. అసలు తెలుగు PDFను ఉచితంగా చదవండి, డౌన్‌లోడ్ చేసుకోండి.",
     "descriptionEnglish": "The 16–31 October 2026 edition of Aarogyadarshini. Read and download the original Telugu magazine PDF for free.",
-    "topics": []
+    "topics": [],
+    "coverWidth": 900,
+    "coverHeight": 1238
   },
   {
     "slug": "2026-10-01",
@@ -90,7 +96,9 @@
     "tagEnglish": "Fortnightly edition",
     "description": "1–15 అక్టోబర్ 2026 ఆరోగ్యదర్శిని సంచిక. అసలు తెలుగు PDFను ఉచితంగా చదవండి, డౌన్‌లోడ్ చేసుకోండి.",
     "descriptionEnglish": "The 1–15 October 2026 edition of Aarogyadarshini. Read and download the original Telugu magazine PDF for free.",
-    "topics": []
+    "topics": [],
+    "coverWidth": 900,
+    "coverHeight": 1241
   },
   {
     "slug": "2026-09-16",
@@ -107,7 +115,9 @@
     "tagEnglish": "Fortnightly edition",
     "description": "16–30 సెప్టెంబర్ 2026 ఆరోగ్యదర్శిని సంచిక. అసలు తెలుగు PDFను ఉచితంగా చదవండి, డౌన్‌లోడ్ చేసుకోండి.",
     "descriptionEnglish": "The 16–30 September 2026 edition of Aarogyadarshini. Read and download the original Telugu magazine PDF for free.",
-    "topics": []
+    "topics": [],
+    "coverWidth": 900,
+    "coverHeight": 1238
   },
   {
     "slug": "2026-09-01",
@@ -124,7 +134,9 @@
     "tagEnglish": "Fortnightly edition",
     "description": "1–15 సెప్టెంబర్ 2026 ఆరోగ్యదర్శిని సంచిక. అసలు తెలుగు PDFను ఉచితంగా చదవండి, డౌన్‌లోడ్ చేసుకోండి.",
     "descriptionEnglish": "The 1–15 September 2026 edition of Aarogyadarshini. Read and download the original Telugu magazine PDF for free.",
-    "topics": []
+    "topics": [],
+    "coverWidth": 900,
+    "coverHeight": 1240
   },
   {
     "slug": "2026-08-16",
@@ -141,7 +153,9 @@
     "tagEnglish": "Fortnightly edition",
     "description": "16–31 ఆగస్టు 2026 ఆరోగ్యదర్శిని సంచిక. అసలు తెలుగు PDFను ఉచితంగా చదవండి, డౌన్‌లోడ్ చేసుకోండి.",
     "descriptionEnglish": "The 16–31 August 2026 edition of Aarogyadarshini. Read and download the original Telugu magazine PDF for free.",
-    "topics": []
+    "topics": [],
+    "coverWidth": 900,
+    "coverHeight": 1238
   },
   {
     "slug": "2026-08-01",
@@ -158,7 +172,9 @@
     "tagEnglish": "Fortnightly edition",
     "description": "1–15 ఆగస్టు 2026 ఆరోగ్యదర్శిని సంచిక. అసలు తెలుగు PDFను ఉచితంగా చదవండి, డౌన్‌లోడ్ చేసుకోండి.",
     "descriptionEnglish": "The 1–15 August 2026 edition of Aarogyadarshini. Read and download the original Telugu magazine PDF for free.",
-    "topics": []
+    "topics": [],
+    "coverWidth": 900,
+    "coverHeight": 1250
   },
   {
     "slug": "2026-07-16",
@@ -175,7 +191,9 @@
     "tagEnglish": "Fortnightly edition",
     "description": "16–31 జూలై 2026 ఆరోగ్యదర్శిని సంచిక. అసలు తెలుగు PDFను ఉచితంగా చదవండి, డౌన్‌లోడ్ చేసుకోండి.",
     "descriptionEnglish": "The 16–31 July 2026 edition of Aarogyadarshini. Read and download the original Telugu magazine PDF for free.",
-    "topics": []
+    "topics": [],
+    "coverWidth": 900,
+    "coverHeight": 1238
   },
   {
     "slug": "2026-07-01",
@@ -192,6 +210,8 @@
     "tagEnglish": "Fortnightly edition",
     "description": "1–15 జూలై 2026 ఆరోగ్యదర్శిని సంచిక. అసలు తెలుగు PDFను ఉచితంగా చదవండి, డౌన్‌లోడ్ చేసుకోండి.",
     "descriptionEnglish": "The 1–15 July 2026 edition of Aarogyadarshini. Read and download the original Telugu magazine PDF for free.",
-    "topics": []
+    "topics": [],
+    "coverWidth": 900,
+    "coverHeight": 1239
   }
 ]

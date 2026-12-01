@@ -1,8 +1,10 @@
+import { localePrefix, questionKeys } from './home.mjs';
+
 const safe=value=>JSON.stringify(value).replace(/</g,'\\u003c');
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function seoTags(site,issues,copy,locale,path) {
   if(!site.url || path==='/404.html') return '';
-  const prefix=locale==='te'?'/te':'';
+  const prefix=localePrefix(locale);
   const url=site.url+prefix+path;
   const name=locale==='te'?site.title:'Aarogyadarshini';
   const org={'@type':'Organization','@id':site.url+'/#publisher',name:'Aarogyadarshini',url:site.url,logo:{'@type':'ImageObject',url:site.url+'/assets/logo.svg'},sameAs:(site.youtube || []).filter(channel=>channel.entity==='publisher').map(channel=>channel.url)};
@@ -14,6 +16,6 @@ export function seoTags(site,issues,copy,locale,path) {
   const page={'@type':path==='/'?'CollectionPage':'WebPage','@id':url+'#page',url,name:path==='/'?copy.pageTitle[locale]:(active?(locale==='te'?active.title:active.titleEnglish):name),inLanguage:locale,isPartOf:{'@id':website['@id']},about:{'@id':periodical['@id']},mainEntity:active?issueData(active):{'@type':'ItemList',numberOfItems:issues.length,itemListElement:issues.map((issue,index)=>({'@type':'ListItem',position:index+1,item:issueData(issue)}))}};
   const graph=[org,person,periodical,website,page];
   const article=active?`<meta property="article:published_time" content="${active.published}">`:'';
-  if(path==='/') graph.push({'@type':'FAQPage','@id':url+'#questions',mainEntity:['Free','Schedule','Archive','Language','Download'].map(key=>({'@type':'Question',name:copy['faq'+key+'Q'][locale],acceptedAnswer:{'@type':'Answer',text:copy['faq'+key+'A'][locale]}}))});
+  if(path==='/') graph.push({'@type':'FAQPage','@id':url+'#questions',mainEntity:questionKeys.map(key=>({'@type':'Question',name:copy['faq'+key+'Q'][locale],acceptedAnswer:{'@type':'Answer',text:copy['faq'+key+'A'][locale]}}))});
   return `${article}<meta property="og:url" content="${esc(url)}"><meta property="og:site_name" content="${esc(name)}"><meta property="og:locale" content="${locale==='te'?'te_IN':'en_IN'}"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" hreflang="x-default" href="${esc(site.url+path)}"><script type="application/ld+json">${safe({'@context':'https://schema.org','@graph':graph})}</script>`;
 }
