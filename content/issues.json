@@ -1,5 +1,55 @@
 [
   {
+    "slug": "2026-12-01",
+    "title": "డిసెంబర్ సంచిక — 02",
+    "dateLabel": "01–15 డిసెంబర్, 2026",
+    "dateEnglish": "1–15 December 2026",
+    "published": "2026-12-01",
+    "volume": 13,
+    "issue": 2,
+    "pages": 52,
+    "cover": "/issues/2026-12-01/cover.webp",
+    "tag": "పక్షపత్రిక సంచిక",
+    "description": "ఈ సంచికలో వేధించే మెడ నొప్పి, పిల్లల పొట్టలో పురుగులు, మతిమరుపు సమస్య, వినికిడి లోపం, హలాసనం గురించి చదవండి.",
+    "topics": [
+      {
+        "title": "వేధించే మెడ నొప్పి",
+        "page": 11,
+        "titleEnglish": "Persistent neck pain",
+        "categoryEnglish": "Health"
+      },
+      {
+        "title": "పిల్లల పొట్టలో పురుగులు",
+        "page": 21,
+        "titleEnglish": "Intestinal worms in children",
+        "categoryEnglish": "Health"
+      },
+      {
+        "title": "మతిమరుపు సమస్య",
+        "page": 35,
+        "titleEnglish": "Forgetfulness",
+        "categoryEnglish": "Health"
+      },
+      {
+        "title": "వినికిడి లోపానికి చెక్",
+        "page": 41,
+        "titleEnglish": "Hearing loss",
+        "categoryEnglish": "Health"
+      },
+      {
+        "title": "హలాసనం",
+        "page": 45,
+        "titleEnglish": "Yoga: Halasana (plow pose)",
+        "categoryEnglish": "Movement"
+      }
+    ],
+    "titleEnglish": "December edition — Issue 02",
+    "tagEnglish": "Fortnightly edition",
+    "descriptionEnglish": "This issue covers persistent neck pain, intestinal worms in children, forgetfulness, hearing loss, and the Halasana yoga pose.",
+    "coverWidth": 900,
+    "coverHeight": 1249
+  },
+  {
     "slug": "2026-11-16",
     "title": "12వ వార్షికోత్సవ సంచిక",
     "dateLabel": "16–30 నవంబర్, 2026",
