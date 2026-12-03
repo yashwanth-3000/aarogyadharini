@@ -74,7 +74,7 @@ export async function addLanguages(site, issues, copy, renderHome) {
       const pagePath = path === '/404.html' ? '/' : path;
       const englishPath = localePrefix('en') + pagePath;
       const teluguPath = localePrefix('te') + pagePath;
-      const switcher = `<div class="language-switch" role="group" aria-label="${locale==='en'?'Website language':'వెబ్‌సైట్ భాష'}"><a href="${englishPath}" lang="en" hreflang="en" data-language-link ${locale==='en'?'aria-current="page"':''}>EN</a><span aria-hidden="true">|</span><a href="${teluguPath}" lang="te" hreflang="te" data-language-link ${locale==='te'?'aria-current="page"':''}>తెలుగు</a></div>`;
+      const switcher = `<div class="language-switch" role="group" aria-label="${locale==='en'?'Website language':'వెబ్‌సైట్ భాష'}"><a href="${englishPath}" lang="en" hreflang="en" aria-label="English" data-language-link ${locale==='en'?'aria-current="page"':''}>EN</a><a href="${teluguPath}" lang="te" hreflang="te" data-language-link ${locale==='te'?'aria-current="page"':''}>తెలుగు</a></div>`;
       html = html.includes('<!-- language-switch -->')
         ? html.replace('<!-- language-switch -->',switcher)
         : html.replace('</header>',switcher+'</header>');

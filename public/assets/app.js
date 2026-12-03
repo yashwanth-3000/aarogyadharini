@@ -10,83 +10,124 @@
   syncLanguageLinks();
   window.addEventListener('hashchange', syncLanguageLinks);
 
-  const books = $('[data-books]');
-  if (books) {
-    const choices = [...books.querySelectorAll('.book-choice')];
-    const frame = books.querySelector('.book-window');
-    const strip = frame.querySelector('.book-strip');
-    const previous = books.querySelector('[data-book-prev]');
-    const next = books.querySelector('[data-book-next]');
-    const title = books.querySelector('[data-book-title]');
-    const date = books.querySelector('[data-book-date]');
-    const view = books.querySelector('[data-book-view]');
-    const download = books.querySelector('[data-book-download]');
-    const size = books.querySelector('[data-book-size]');
-    const count = books.querySelector('[data-book-count]');
-    let selected = 0;
-
-    function positionBooks() {
-      const book = choices[selected];
-      const centered = (frame.clientWidth - book.offsetWidth) / 2 - book.offsetLeft;
-      const inset = parseFloat(getComputedStyle(frame).getPropertyValue('--shelf-inset'));
-      let offset = centered;
-      if (Number.isFinite(inset)) {
-        const available = frame.clientWidth - strip.offsetWidth;
-        offset = available >= 0 ? available / 2 : Math.max(available - inset, Math.min(inset, centered));
-      }
-      strip.style.transform = `translateX(${offset}px)`;
-    }
-
-    function selectBook(index) {
-      const target = Math.max(0, Math.min(choices.length - 1, index));
-      if (target === selected) return;
-      const previousBook = choices[selected];
-      previousBook.setAttribute('aria-pressed', 'false');
-      previousBook.tabIndex = -1;
-      selected = target;
-      const book = choices[selected];
-      book.setAttribute('aria-pressed', 'true');
-      book.tabIndex = 0;
-      title.textContent = book.dataset.title;
-      title.href = book.dataset.bookReader;
-      date.textContent = book.dataset.date;
-      date.dateTime = book.dataset.published;
-      view.href = download.href = book.dataset.pdf;
-      download.download = `aarogyadarshini-${book.dataset.published}.pdf`;
-      size.textContent = ` · ${book.dataset.size}`;
-      count.textContent = `${selected + 1} / ${choices.length}`;
-      previous.disabled = selected === 0;
-      next.disabled = selected === choices.length - 1;
-      positionBooks();
-    }
-
-    choices.forEach((book, index) => book.addEventListener('click', () => selectBook(index)));
-    previous.addEventListener('click', () => selectBook(selected - 1));
-    next.addEventListener('click', () => selectBook(selected + 1));
-    books.addEventListener('keydown', event => {
-      const targets = {ArrowLeft: selected - 1, ArrowRight: selected + 1, Home: 0, End: choices.length - 1};
-      if (!Object.hasOwn(targets, event.key)) return;
-      event.preventDefault();
-      selectBook(targets[event.key]);
-      choices[selected].focus({preventScroll: true});
+  const menu = $('.site-menu');
+  if (menu) {
+    menu.addEventListener('click', event => {
+      if (event.target.closest('a[href^="#"]')) menu.open = false;
     });
-    let swipeStart;
-    frame.addEventListener('touchstart', event => {
-      swipeStart = event.touches.length === 1 ? event.touches[0] : null;
-    }, {passive: true});
-    frame.addEventListener('touchend', event => {
-      const start = swipeStart;
-      swipeStart = null;
-      if (!start || event.touches.length) return;
-      const {clientX, clientY} = event.changedTouches[0];
-      const dx = clientX - start.clientX;
-      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(clientY - start.clientY)) {
-        selectBook(selected + (dx < 0 ? 1 : -1));
+    document.addEventListener('pointerdown', event => {
+      if (!menu.contains(event.target)) menu.open = false;
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    });
+  }
+
+  const hero = $('.hero');
+  if (hero) {
+    hero.querySelectorAll('.hero-glyph').forEach((glyph, index) => {
+      glyph.style.setProperty('--glyph-index', index);
+    });
+    hero.classList.add('hero-motion-ready');
+
+    function bindDrag(element, {enabled, move, end}) {
+      let pointer;
+      let dragged = false;
+
+      element.addEventListener('pointerdown', event => {
+        if (!event.isPrimary || event.button !== 0 || !enabled()) return;
+        pointer = {id: event.pointerId, x: event.clientX, y: event.clientY};
+        dragged = false;
+      });
+      element.addEventListener('pointermove', event => {
+        if (event.pointerId !== pointer?.id) return;
+        const dx = event.clientX - pointer.x;
+        const dy = event.clientY - pointer.y;
+        if (!dragged) {
+          if (Math.hypot(dx, dy) < 6) return;
+          if (Math.abs(dy) > Math.abs(dx)) {
+            pointer = undefined;
+            return;
+          }
+          element.setPointerCapture(event.pointerId);
+          dragged = true;
+        }
+        move(dx, dy);
+      });
+      function release(event) {
+        if (pointer?.id !== event.pointerId) return;
+        pointer = undefined;
+        if (dragged) end();
       }
-    }, {passive: true});
-    frame.addEventListener('touchcancel', () => { swipeStart = null; });
-    positionBooks();
-    new ResizeObserver(positionBooks).observe(frame);
+      element.addEventListener('pointerup', release);
+      element.addEventListener('pointercancel', release);
+      element.addEventListener('lostpointercapture', event => {
+        if (event.target === element) release(event);
+      });
+      element.addEventListener('pointerleave', () => {
+        if (!dragged) pointer = undefined;
+      });
+      element.addEventListener('dragstart', event => {
+        if (enabled()) event.preventDefault();
+      });
+      element.addEventListener('click', event => {
+        if (!dragged || event.detail === 0) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        dragged = false;
+      }, {capture: true});
+    }
+
+    const narrow = matchMedia('(max-width: 720px)');
+    hero.querySelectorAll('.featured-issue').forEach(card => {
+      bindDrag(card, {
+        enabled: () => narrow.matches,
+        move(dx, dy) {
+          card.dataset.dragging = '';
+          card.style.setProperty('--drag-x', `${dx * .32}px`);
+          card.style.setProperty('--drag-y', `${dy * .12}px`);
+          card.style.setProperty('--drag-tilt', `${dx * .02}deg`);
+        },
+        end() {
+          delete card.dataset.dragging;
+          ['--drag-x', '--drag-y', '--drag-tilt'].forEach(property => card.style.removeProperty(property));
+        }
+      });
+    });
+  }
+
+  if (hero && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const entrance = new IntersectionObserver(entries => {
+      for (const {isIntersecting, target} of entries) {
+        if (!isIntersecting) continue;
+        entrance.unobserve(target);
+        if (target.contains(document.activeElement)) continue;
+
+        if (target.dataset.reveal === 'words') {
+          const words = target.textContent.trim().split(/\s+/);
+          target.replaceChildren();
+          words.forEach((word, index) => {
+            const span = document.createElement('span');
+            span.className = 'reveal-word';
+            span.style.setProperty('--word-index', index);
+            span.textContent = word;
+            if (index > 0) target.append(' ');
+            target.append(span);
+          });
+        }
+        target.classList.add('is-revealing');
+      }
+    }, {rootMargin: '0px 0px 40px'});
+
+    $$('[data-reveal]').forEach(element => entrance.observe(element));
+    document.addEventListener('focusin', event => {
+      const element = event.target.closest('[data-reveal]');
+      if (!element) return;
+      entrance.unobserve(element);
+      element.classList.remove('is-revealing');
+    });
   }
 
   let toastTimer;

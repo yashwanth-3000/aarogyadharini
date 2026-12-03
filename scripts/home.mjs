@@ -3,8 +3,7 @@ export const questionKeys = ['Free', 'Schedule', 'Archive', 'Language', 'Downloa
 export const localePrefix = locale => locale === 'te' ? '/te' : '';
 
 const externalIcon = '<span class="external-arrow" aria-hidden="true">↗</span>';
-const downloadIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>';
-const pdfIcon = '<svg width="16" height="18" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1h10l6 6v20H4V1Z"/><path d="M14 1v7h6M8 14h8M8 18h8M8 22h5"/></svg>';
+const downloadIcon = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>';
 const questionIcon = '<svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10"/><path class="question-plus" d="M8 3v10"/></svg>';
 const issuePath = issue => `/issues/${issue.slug}/`;
 const original = issue => `${issuePath(issue)}original.pdf`;
@@ -24,7 +23,8 @@ export function publicationFooter({site, copy, locale, esc, year}) {
   const c = key => esc(copy[key][locale]);
   return `<footer class="site-footer">
   <div class="wrap">
-    <div class="footer-columns">
+    ${site.contactEmail ? `<div class="footer-contact"><h2 data-reveal="words">${c('contactTitle')}</h2><a class="button primary" data-reveal="copy" href="mailto:${esc(site.contactEmail)}">${c('emailUs')} ${externalIcon}</a></div>` : ''}
+    <div class="footer-columns" data-reveal="copy">
       <div>${publicationBrand(site, locale, esc)}<p>${c('footerTagline')}</p></div>
       <nav aria-label="${c('footerNavigation')}">${navItems(copy, site, locale).map(([id, label]) => `<a href="/#${id}">${esc(label)}</a>`).join('')}</nav>
       ${site.contactEmail ? `<address><p>${c('basedInValue')}</p><a href="mailto:${esc(site.contactEmail)}">${esc(site.contactEmail)}</a></address>` : ''}
@@ -34,11 +34,8 @@ export function publicationFooter({site, copy, locale, esc, year}) {
 </footer>`;
 }
 
-function cover(issue, locale, esc, eager = false) {
-  const alt = locale === 'te'
-    ? `ఆరోగ్యదర్శిని ముఖచిత్రం, ${issue.dateLabel}`
-    : `Aarogyadarshini cover, ${issue.dateEnglish}`;
-  return `<img src="${esc(issue.cover)}" alt="${esc(alt)}" width="${issue.coverWidth}" height="${issue.coverHeight}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+function cover(issue, esc, eager = false) {
+  return `<img src="${esc(issue.cover)}" alt="" width="${issue.coverWidth}" height="${issue.coverHeight}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 
 export function issueDate(issue, locale) {
@@ -49,53 +46,44 @@ export function issueDate(issue, locale) {
 
 export function homePage({head, site, issues, copy, locale, esc, year}) {
   const c = key => esc(copy[key][locale]);
-  const [latest, ...earlier] = issues;
-  const fanPositions = ['fan-center', 'fan-inner-left', 'fan-inner-right', 'fan-outer-left', 'fan-outer-right'];
-  const previews = [3, 1, 0, 2, 4].flatMap(index => {
-    const issue = issues[index];
-    if (!issue) return [];
-    return `<a class="fan-card ${fanPositions[index]}" href="${original(issue)}" target="_blank" rel="noopener" aria-label="${esc(issueDate(issue, locale))} · ${c('viewPdf')} (${c('opensNewTab')})">
-      ${cover(issue, locale, esc, index === 0)}<span class="fan-action">${pdfIcon}<strong>${c('viewPdf')}</strong></span>
-    </a>`;
-  });
-  const issueNumber = issue => `${c('issueLabel')} ${issue.issue}`;
+  const [latest] = issues;
+  const name = locale === 'te' ? site.title : 'Aarogyadarshini';
   const title = issue => esc(locale === 'te' ? issue.title : issue.titleEnglish);
-  const bookDate = issue => esc(locale === 'te' ? issue.dateLabel : issue.dateEnglish);
   const date = issue => `<time datetime="${issue.published}">${esc(issueDate(issue, locale))}</time>`;
-  const bookCarousel = latest ? `<div class="book-carousel" role="region" aria-label="${c('browseIssues')}" data-books>
-    <div class="book-window"><div class="book-strip">${issues.map((issue, index) => `<button class="book-choice" type="button"
-      data-title="${title(issue)}" data-date="${bookDate(issue)}" data-published="${issue.published}"
-      data-pdf="${original(issue)}" data-size="${issue.sizeMB} MB" data-book-reader="${localePrefix(locale)}${issuePath(issue)}"
-      aria-label="${title(issue)} · ${bookDate(issue)}" aria-pressed="${index === 0}" tabindex="${index === 0 ? 0 : -1}">${cover(issue, locale, esc)}</button>`).join('')}</div></div>
-    <div class="book-caption">
-      <time data-book-date datetime="${latest.published}">${bookDate(latest)}</time>
-      <h2 id="latest-title" aria-live="polite"><a data-book-title href="${issuePath(latest)}">${title(latest)}</a></h2>
-      <div class="book-actions">
-        <a class="book-view" data-book-view href="${original(latest)}" target="_blank" rel="noopener">${c('viewPdf')}${externalIcon}</a>
-        <a data-book-download href="${original(latest)}" download="aarogyadarshini-${latest.slug}.pdf">${downloadIcon}<span>${c('downloadShort')}<span class="sr-only" data-book-size> · ${latest.sizeMB} MB</span></span></a>
+  const segmenter = new Intl.Segmenter(locale, {granularity: 'grapheme'});
+  const heroGlyphs = [...segmenter.segment(name)]
+    .map(({segment}) => `<span class="hero-glyph">${esc(segment)}</span>`).join('');
+  const deck = [
+    ['center', latest], ['left', issues[1]], ['right', issues[2]],
+  ].filter(([, issue]) => issue);
+  const issueCard = issue => `<li class="issue-card" data-issue="${issue.slug}" data-reveal="rise">
+    <a class="cover-link" href="${issuePath(issue)}">
+      <div class="cover-stage">
+        ${cover(issue, esc)}
+        <span class="cover-tag">${esc(locale === 'te' ? issue.tag : issue.tagEnglish)}</span>
+        <span class="cover-arrow" aria-hidden="true">↗</span>
       </div>
+      <div class="issue-caption"><h3>${title(issue)}</h3>${date(issue)}</div>
+    </a>
+    <div class="issue-actions">
+      <a href="${original(issue)}" target="_blank" rel="noopener">${c('viewPdf')} ${externalIcon}<span class="sr-only"> (${title(issue)}, ${c('opensNewTab')})</span></a>
+      <a href="${original(issue)}" download="aarogyadarshini-${issue.slug}.pdf">${downloadIcon}${c('downloadShort')}<span class="sr-only"> · ${title(issue)} · ${issue.sizeMB} MB</span></a>
     </div>
-    <div class="book-controls">
-      <button type="button" data-book-prev aria-label="${c('previousIssue')}" disabled>←</button>
-      <span data-book-count aria-live="polite">1 / ${issues.length}</span>
-      <button type="button" data-book-next aria-label="${c('nextIssue')}"${earlier.length ? '' : ' disabled'}>→</button>
-    </div>
-  </div>` : '';
-  const links = navItems(copy, site, locale);
+  </li>`;
   const channels = site.youtube || [];
   const videos = channels.flatMap(channel => channel.videos.map(video => ({...video, channel})));
   const external = (url, label) => `<a class="external-link" href="${esc(url)}">${esc(label)} ${externalIcon}</a>`;
   const channelName = channel => esc(locale === 'te' ? channel.nameTelugu : channel.name);
-  const videoRow = video => `<li><a class="video-link" href="${esc(video.url)}">
+  const videoCard = video => `<li data-reveal="tilt"><a class="video-link" href="${esc(video.url)}">
     <div class="video-thumbnail">
       <img src="${esc(video.thumbnail)}" alt="" width="${video.width}" height="${video.height}" loading="lazy" decoding="async">
+      <span class="video-play" aria-hidden="true"></span>
       <span class="video-duration">${esc(video.duration)}</span>
     </div>
     <div class="video-info">
       <h3>${esc(locale === 'te' ? video.title : video.titleEnglish)}</h3>
       <p>${channelName(video.channel)}</p>
     </div>
-    <span class="video-play" aria-hidden="true"></span>
   </a></li>`;
   const facts = [
     [c('founded'), site.founded],
@@ -107,54 +95,64 @@ export function homePage({head, site, issues, copy, locale, esc, year}) {
 
   return `${head(copy.pageTitle[locale], copy.pageDescription[locale])}<body class="catalogue-page">
 <a class="skip" href="#main">${c('skipToContent')}</a>
-<header class="site-header"><div class="wrap header-layout">
-  ${publicationBrand(site, locale, esc)}
-  <nav aria-label="${c('mainNavigation')}">${links.map(([id, label]) => `<a href="#${id}">${esc(label)}</a>`).join('')}</nav>
+<header class="floating-header">
+  <a class="masthead-brand" href="/">${esc(name)}</a>
   <!-- language-switch -->
-</div></header>
-<main id="main">
-  <section class="hero" aria-labelledby="hero-title"><div class="wrap">
+  <details class="site-menu">
+    <summary><span class="sr-only">${c('menu')}</span><span class="menu-icon" aria-hidden="true"></span></summary>
+    <div class="menu-panel">
+      <nav aria-label="${c('mainNavigation')}">
+        ${navItems(copy, site, locale).map(([id, label]) => `<a href="#${id}">${esc(label)}<span aria-hidden="true">↗</span></a>`).join('')}
+      </nav>
+    </div>
+  </details>
+</header>
+<main id="main" tabindex="-1">
+  <section class="hero wrap" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <h1 id="hero-title">${c('heroTitle')}</h1>
+      <h1 id="hero-title" aria-label="${esc(name)}"><span aria-hidden="true">${heroGlyphs}</span></h1>
       <p class="hero-description">${c('heroDescription')}</p>
+      <a class="button primary" href="#library">${c('browseIssues')}<span class="direction-arrow" aria-hidden="true">→</span></a>
     </div>
-    ${previews.length ? `<div class="hero-fan" role="group" aria-label="${c('heroLabel')}">${previews.join('')}</div>` : ''}
-  </div></section>
-  <section class="issues-section" id="library" aria-labelledby="latest-title"><div class="wrap">
-    ${bookCarousel || `<h2 id="latest-title">${c('issuesNav')}</h2><p>${c('noIssues')}</p>`}
-    ${earlier.length ? `<div class="earlier-issues" aria-labelledby="earlier-title">
-      <div class="section-row"><h2 id="earlier-title">${c('earlierIssues')}</h2><p>${c('archivePeriod')}</p></div>
-      <ul class="issue-grid">${earlier.map(issue => `<li data-issue="${issue.slug}">
-        <a class="cover-link" href="${issuePath(issue)}" aria-label="${issueNumber(issue)} · ${bookDate(issue)}">
-          ${cover(issue, locale, esc)}
-          <div class="issue-caption">${date(issue)}<p>${issueNumber(issue)}</p></div>
+    ${deck.length ? `<div class="featured-deck" role="group" aria-label="${c('browseIssues')}">
+      ${deck.map(([position, issue]) => `<div class="deck-card" data-position="${position}">
+        <a class="featured-issue" href="${issuePath(issue)}" draggable="false">
+          <div class="featured-art">${cover(issue, esc, issue === latest)}</div>
+          <div class="featured-caption"><strong>${title(issue)}</strong>${date(issue)}</div>
         </a>
-      </li>`).join('')}</ul>
+      </div>`).join('')}
     </div>` : ''}
+  </section>
+  <section class="issues-section section" id="library" tabindex="-1" aria-labelledby="library-title"><div class="wrap">
+    <div class="library-heading">
+      <img src="/assets/logo.svg" alt="" width="46" height="54" loading="lazy" data-reveal="copy">
+      <h2 id="library-title" data-reveal="words">${c('libraryTitle')}</h2>
+      <p data-reveal="copy">${c('archivePeriod')}</p>
+    </div>
+    ${issues.length ? `<ul class="issue-grid">${issues.map(issueCard).join('')}</ul>` : `<p class="empty-library">${c('noIssues')}</p>`}
   </div></section>
-  <section class="about-section" id="about" aria-labelledby="about-title"><div class="wrap editorial-grid">
-    <div class="editor-profile">
+  <section class="about-section section" id="about" tabindex="-1" aria-labelledby="about-title"><div class="wrap editorial-grid">
+    <figure class="editor-profile" data-reveal="tilt">
       <img src="/assets/editor-portrait.webp" alt="" width="576" height="720" loading="lazy" decoding="async">
-      <p class="editor-name">${esc(locale === 'te' ? site.author : site.authorEnglish)}</p>
-      <p class="editor-role">${c('editorRole')}</p>
-    </div>
+      <figcaption><p class="editor-name">${esc(locale === 'te' ? site.author : site.authorEnglish)}</p><p class="editor-role">${c('editorRole')}</p></figcaption>
+    </figure>
     <div class="section-copy">
-      <h2 id="about-title">${c('aboutTitle')}</h2>
-      <p>${c('aboutIntro')}</p>
-      <dl class="publication-facts">${facts.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
+      <h2 id="about-title" data-reveal="words">${c('aboutTitle')}</h2>
+      <p data-reveal="copy">${c('aboutIntro')}</p>
+      <dl class="publication-facts">${facts.map(([label, value]) => `<div data-reveal="copy"><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
     </div>
   </div></section>
-  ${channels.length ? `<section class="youtube-section" id="youtube" aria-labelledby="youtube-title"><div class="wrap video-index">
-    <h2 id="youtube-title"><span class="youtube-mark" aria-hidden="true"></span>${c('videoTitle')}</h2>
-    ${videos.length ? `<ul class="video-list">${videos.map(videoRow).join('')}</ul>` : ''}
-    <div class="channel-links">
+  ${channels.length ? `<section class="youtube-section section" id="youtube" tabindex="-1" aria-labelledby="youtube-title"><div class="wrap">
+    <h2 id="youtube-title" data-reveal="words">${c('videoTitle')}</h2>
+    ${videos.length ? `<ul class="video-list">${videos.map(videoCard).join('')}</ul>` : ''}
+    <div class="channel-links" data-reveal="copy">
       <p>${c('videoChannels')}</p>
       ${channels.map(channel => external(channel.url, locale === 'te' ? channel.nameTelugu : channel.name)).join('')}
     </div>
   </div></section>` : ''}
-  <section class="questions-section" id="questions" aria-labelledby="questions-title"><div class="wrap editorial-grid">
-    <div class="questions-heading"><h2 id="questions-title">${c('faqTitle')}</h2><p>${c('faqIntro')}</p></div>
-    <div class="section-copy faq-list">${questionKeys.map((key, index) => `<details${index === 0 ? ' open' : ''}>
+  <section class="questions-section section" id="questions" tabindex="-1" aria-labelledby="questions-title"><div class="wrap editorial-grid">
+    <div class="questions-heading"><h2 id="questions-title" data-reveal="words">${c('faqTitle')}</h2><p data-reveal="copy">${c('faqIntro')}</p></div>
+    <div class="section-copy faq-list">${questionKeys.map(key => `<details data-reveal="copy">
       <summary>${c('faq' + key + 'Q')}${questionIcon}</summary>
       <p>${c('faq' + key + 'A')}</p>
     </details>`).join('')}</div>

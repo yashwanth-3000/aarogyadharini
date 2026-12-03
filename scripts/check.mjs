@@ -14,7 +14,7 @@ for(const file of files.filter(f=>extname(f)==='.html')) {
   assert(html.includes(`<html lang="${locale}">`),`Incorrect language: ${file}`);
   assert(html.includes('data-language-link'),`Missing language switch: ${file}`);
   assert(!/<(?:script|img)[^>]+src="https?:\/\//.test(html),`Unexpected external script/image dependency: ${file}`);
-  for(const match of html.matchAll(/(?:href|src|data-book-reader)="([^"]+)"/g)) {
+  for(const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const value=match[1];
     if(!value.startsWith('/')&&!value.startsWith('#'))continue;
     const url=new URL(value,'http://site.local'+file.slice(root.length).replace(/index\.html$/,''));
@@ -43,18 +43,22 @@ assert(home.includes('<html lang="en">'),'English must be the default');
 assert(telugu.includes('<html lang="te">'),'Missing Telugu homepage');
 assert.equal(await readFile(`${root}/en/index.html`,'utf8'),home,'Existing English URL should keep working');
 for(const [prefix,html] of [['',home],['/te',telugu]]) {
-  assert.equal([...html.matchAll(/data-issue=/g)].length,Math.max(0,issues.length-1),'Missing earlier issues');
-  assert.equal([...html.matchAll(/class="fan-card /g)].length,Math.min(5,issues.length),'Missing hero covers');
-  assert.equal([...html.matchAll(/class="book-choice"/g)].length,issues.length,'Missing carousel books');
-  assert(!/month-shelf/.test(html),'Removed month navigation returned');
-  assert.equal([...html.matchAll(/<details[ >]/g)].length,6,'Missing reader questions');
-  if(issues.length) {
-    const latest=issues[0];
-    const source=sources.find(item=>item.path===`/issues/${latest.slug}/original.pdf`);
-    assert(html.includes(`· ${(source.bytes/1_000_000).toFixed(1)} MB`),'Incorrect PDF size');
-  }
+  const grid=html.match(/<ul class="issue-grid">([\s\S]*?)<\/ul>/)?.[1] ?? '';
+  assert.deepEqual([...grid.matchAll(/data-issue="([^"]+)"/g)].map(match=>match[1]),issues.map(issue=>issue.slug),'Incomplete or incorrectly ordered issue grid');
+  assert.equal([...html.matchAll(/class="featured-deck"/g)].length,Math.min(1,issues.length),'Incorrect featured cover count');
+  assert(!/month-shelf|book-carousel/.test(html),'Removed issue navigation returned');
+  assert(html.includes('<details class="site-menu">'),'Navigation menu should start closed');
+  const faq=html.match(/<div class="section-copy faq-list">([\s\S]*?)<\/div>/)?.[1] ?? '';
+  const questions=[...faq.matchAll(/<details\b([^>]*)>/g)];
+  assert.equal(questions.length,6,'Missing reader questions');
+  assert(questions.every(([,attributes])=>!/\sopen(?=[\s=]|$)/.test(attributes)),'Reader questions should start closed');
   for(const issue of issues) {
-    assert(html.includes(`href="${prefix}/issues/${issue.slug}/"`),'Missing issue cover link');
+    const pdf=`/issues/${issue.slug}/original.pdf`;
+    const source=sources.find(item=>item.path===pdf);
+    assert(grid.includes(`href="${prefix}/issues/${issue.slug}/"`),'Missing issue cover link');
+    assert(grid.includes(`href="${pdf}" target="_blank"`),'Missing original PDF link');
+    assert(grid.includes(`href="${pdf}" download="aarogyadarshini-${issue.slug}.pdf"`),'Missing issue download link');
+    assert(grid.includes(`· ${(source.bytes/1_000_000).toFixed(1)} MB`),'Incorrect PDF size');
     assert((await readFile(`${root}${prefix}/issues/${issue.slug}/index.html`,'utf8')).includes(`data-reader="${issue.slug}"`),'Missing issue reader');
   }
 }

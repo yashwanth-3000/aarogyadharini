@@ -2,7 +2,7 @@
 
 A free digital library for the Aarogyadarshini Telugu health fortnightly, edited and published by Dr. Pavushetty Sreedhar. English is the default at `/`, with Telugu at `/te/`. Existing English links under `/en/` still work. PDFs remain in their original Telugu.
 
-The five covers in the hero open their original PDFs. The library starts with a moving book carousel that opens on the latest issue and includes links to view and download the selected PDF. Earlier covers appear in a responsive grid that shows every edition within the archive window. Each reader has its own PDF download.
+The homepage features the latest cover. The library displays every available edition in a responsive grid, with links to the web reader, the original PDF and its download.
 
 ## Run
 

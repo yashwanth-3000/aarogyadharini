@@ -1,10 +1,12 @@
 # Issue covers
 
-The homepage uses the five-cover fan above a moving book carousel and a grid of earlier covers with five covers per row with the final row centered on desktop, three on tablet and two on mobile. The cover assets are 900px-wide WebPs rendered from page one of each original PDF with blank print margins trimmed. The full-bleed 1 August 2026 cover has no print margins to trim.
+The homepage uses the editorial layout of [Neueframe’s Rhys template](https://www.framer.com/marketplace/templates/rhys/) as its design reference, with Aarogyadarshini’s own imagery and content. The display face is [Coconat by Sara Lavazza](https://www.collletttivo.it/typefaces/coconat), bundled with its SIL Open Font License.
+
+The library includes every available edition in two columns on desktop and one on phones. Its cover assets are 900px-wide WebPs rendered from page one of each original PDF with blank print margins trimmed. The full-bleed 1 August 2026 cover has no print margins to trim.
 
 # Editor portrait and YouTube
 
-The editor portrait is a 4:5 crop from the official [Dr. Pavushetty Sreedhar YouTube channel](https://www.youtube.com/@DrPavushettySreedhar) profile photo. The homepage displays it in monochrome. The publication contact is the magazine email printed in the 16–30 November 2026 issue.
+The editor portrait is a 4:5 crop from the official [Dr. Pavushetty Sreedhar YouTube channel](https://www.youtube.com/@DrPavushettySreedhar) profile photo. The publication contact is the magazine email printed in the 16–30 November 2026 issue.
 
 The curated video links and durations come from the publisher’s two channels:
 

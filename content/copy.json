@@ -11,10 +11,6 @@
     "te": "PDF డౌన్‌లోడ్",
     "en": "Download PDF"
   },
-  "earlierIssues": {
-    "te": "మునుపటి సంచికలు",
-    "en": "Earlier issues"
-  },
   "noIssues": {
     "te": "ప్రస్తుతం కొత్త సంచికలు అందుబాటులో లేవు.",
     "en": "No recent issues are available yet."
@@ -111,10 +107,6 @@
     "te": "పత్రిక విభాగాలు",
     "en": "Magazine sections"
   },
-  "issueLabel": {
-    "te": "సంచిక",
-    "en": "Issue"
-  },
   "archivePeriod": {
     "te": "గత ఆరు నెలలు",
     "en": "Last six months"
@@ -171,17 +163,9 @@
     "te": "వ్యాసాలు సాధారణ సమాచారం కోసం మాత్రమే. వైద్య సలహాకు ఇవి ప్రత్యామ్నాయం కావు.",
     "en": "Articles are for general information and are not a substitute for medical advice."
   },
-  "heroTitle": {
-    "te": "ఆరోగ్యం, సమాజంపై తెలుగు పక్షపత్రిక",
-    "en": "A Telugu fortnightly on health and society"
-  },
   "heroDescription": {
-    "te": "ఆరోగ్యదర్శినిలో ఆరోగ్య వ్యాసాలు, పాఠకుల ప్రశ్నలు, చిత్రాలతో కూడిన యోగా శీర్షికలు, సంస్కృతిపై కథనాలు ఉంటాయి. అందుబాటులో ఉన్న ప్రతి సంచికను ఉచితంగా చదవండి లేదా డౌన్‌లోడ్ చేసుకోండి.",
-    "en": "Aarogyadarshini publishes health features, reader questions, illustrated yoga columns, and articles on culture. Read or download each available issue free."
-  },
-  "heroLabel": {
-    "te": "ఆరోగ్యదర్శిని సంచికల PDFలు",
-    "en": "Aarogyadarshini magazine PDFs"
+    "en": "Aarogyadarshini is a free Telugu fortnightly with health articles, illustrated yoga and stories on culture.",
+    "te": "ఆరోగ్య వ్యాసాలు, చిత్రాలతో యోగా, సంస్కృతిపై కథనాలతో కూడిన తెలుగు పక్షపత్రిక ఆరోగ్యదర్శిని. ప్రతి సంచికను ఉచితంగా చదవండి."
   },
   "viewPdf": {
     "te": "PDF చూడండి",
@@ -191,14 +175,6 @@
     "te": "కొత్త ట్యాబ్‌లో తెరుచుకుంటుంది",
     "en": "opens in a new tab"
   },
-  "previousIssue": {
-    "te": "మునుపటి సంచిక",
-    "en": "Previous issue"
-  },
-  "nextIssue": {
-    "te": "తరువాతి సంచిక",
-    "en": "Next issue"
-  },
   "downloadShort": {
     "te": "డౌన్‌లోడ్",
     "en": "Download"
@@ -206,5 +182,21 @@
   "browseIssues": {
     "te": "సంచికలను చూడండి",
     "en": "Browse issues"
+  },
+  "menu": {
+    "en": "Menu",
+    "te": "మెనూ"
+  },
+  "libraryTitle": {
+    "en": "Issue library",
+    "te": "సంచికల గ్రంథాలయం"
+  },
+  "contactTitle": {
+    "en": "Get in touch",
+    "te": "సంప్రదించండి"
+  },
+  "emailUs": {
+    "en": "Email us",
+    "te": "ఈమెయిల్ పంపండి"
   }
 }
